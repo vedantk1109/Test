@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ApexFit — Liquid Glass Gym Membership</title>
+  <style>
+    /* =========================================================================
+       LIQUID GLASS DESIGN SYSTEM (iOS 26 / visionOS Inspired)
+       ========================================================================= */
+    :root {
+      --bg-base: #050814;
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(241, 245, 249, 0.72);
+      --text-muted: rgba(203, 213, 225, 0.56);
+
+      --accent-lime: #C4FF4D;
+      --accent-cyan: #38BDF8;
+      --accent-violet: #818CF8;
+      --accent-teal: #14B8A6;
+      --accent-amber: #FBBF24;
+      --accent-coral: #FB7185;
+      --accent-emerald: #34D399;
+
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 100%);
+      --glass-bg-subtle: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.22);
+      --glass-border-subtle: 1px solid rgba(255, 255, 255, 0.14);
+      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42),
+                      inset 0 -1px 2px rgba(255, 255, 255, 0.06),
+                      0 14px 36px rgba(0, 0, 0, 0.35);
+      --glass-blur: blur(26px) saturate(185%);
+
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #02040A;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       MOBILE VIEWPORT FRAME & ATMOSPHERIC AURORA ORBS
+       ========================================================================= */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        max-width: 430px;
+        height: min(870px, 94dvh);
+        border-radius: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          inset 0 1px 2px rgba(255, 255, 255, 0.35),
+          0 32px 90px rgba(0, 0, 0, 0.82),
+          0 0 0 8px rgba(255, 255, 255, 0.03);
+      }
+    }
+
+    /* Drifting Ambient Aurora Layer behind the glass */
+    .aurora-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #0D1530 0%, #050814 68%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.44;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 290px;
+      height: 290px;
+      background: #38BDF8;
+      top: -60px;
+      left: -70px;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #B8FF3B;
+      top: 26%;
+      right: -95px;
+      opacity: 0.28;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 310px;
+      height: 310px;
+      background: #818CF8;
+      bottom: 12%;
+      left: -80px;
+      opacity: 0.36;
+      animation: drift3 20s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 240px;
+      height: 240px;
+      background: #14B8A6;
+      bottom: -50px;
+      right: -40px;
+      opacity: 0.34;
+      animation: drift4 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 55px) scale(1.12); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-50px, 65px) scale(1.15); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, -45px) scale(1.08); }
+    }
+    @keyframes drift4 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, -55px) scale(1.14); }
+    }
+
+    /* =========================================================================
+       CORE LIQUID GLASS PRIMITIVES
+       ========================================================================= */
+    .glass-panel {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 65%);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: var(--glass-border-subtle);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-primary);
+      transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    /* Glossy Primary CTA Button */
+    .btn-glass-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #061006;
+      background: linear-gradient(135deg, #D5FF75 0%, #B8FF3B 52%, #8CEB22 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        0 10px 26px rgba(184, 255, 59, 0.32);
+      transition: transform 0.22s var(--spring), box-shadow 0.22s ease, filter 0.22s ease;
+      overflow: hidden;
+    }
+
+    .btn-glass-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .btn-glass-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 15px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    .btn-glass-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FDA4AF;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+
+    /* =========================================================================
+       HEADER & MAIN SCROLL CONTAINER
+       ========================================================================= */
+    .app-header {
+      position: relative;
+      z-index: 15;
+      padding: 14px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.22) 100%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      flex-shrink: 0;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(196, 255, 77, 0.92), rgba(56, 189, 248, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #050814;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 6px 18px rgba(196, 255, 77, 0.28);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .brand-title span {
+      color: var(--accent-lime);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .status-dot.frozen {
+      background: var(--accent-coral);
+      box-shadow: 0 0 10px var(--accent-coral);
+    }
+
+    .main-scroll {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 18px 112px;
+      scroll-behavior: smooth;
+    }
+
+    .main-scroll::-webkit-scrollbar {
+      width: 0;
+      display: none;
+    }
+
+    .tab-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: tabIn 0.3s var(--spring) both;
+    }
+
+    @keyframes tabIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =========================================================================
+       FLOATING LIQUID GLASS PILL BOTTOM NAVIGATION BAR
+       ========================================================================= */
+    .floating-nav-wrap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(30px) saturate(210%);
+      -webkit-backdrop-filter: blur(30px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.08),
+        0 18px 42px rgba(0, 0, 0, 0.52);
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 26px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.24s var(--spring), background 0.24s var(--spring), box-shadow 0.24s var(--spring), transform 0.2s var(--spring);
+    }
+
+    .nav-item.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(196, 255, 77, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 4px 16px rgba(196, 255, 77, 0.22);
+    }
+
+    .nav-item.active svg {
+      color: var(--accent-lime);
+      filter: drop-shadow(0 0 8px rgba(196, 255, 77, 0.55));
+    }
+
+    /* =========================================================================
+       SPECIFIC COMPONENT STYLES
+       ========================================================================= */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .link-accent {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-lime);
+    }
+
+    /* Hero Pass Tile on Home */
+    .hero-pass-tile {
+      width: 100%;
+      text-align: left;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(196, 255, 77, 0.24) 0%, rgba(56, 189, 248, 0.16) 55%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(196, 255, 77, 0.38);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.52),
+        0 14px 32px rgba(0, 0, 0, 0.35);
+      border-radius: 26px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: transform 0.22s var(--spring);
+    }
+
+    .hero-pass-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-lime);
+      flex-shrink: 0;
+    }
+
+    /* Capacity Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s var(--spring);
+      box-shadow: 0 0 14px currentColor;
+    }
+
+    /* Weekly Ring */
+    .ring-circle {
+      transition: stroke-dashoffset 0.65s var(--spring);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Horizontal Scrollers */
+    .h-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex-shrink: 0;
+      width: 60px;
+      padding: 10px 6px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--glass-border-subtle);
+      color: var(--text-primary);
+      transition: all 0.22s var(--spring);
+    }
+
+    .day-pill.active {
+      background: linear-gradient(135deg, #D5FF75 0%, #B8FF3B 100%);
+      color: #050814;
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(184, 255, 59, 0.30);
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 650;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-secondary);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.2s var(--spring);
+    }
+
+    .cat-pill.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #050814;
+      border-color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Refractive Digital Wallet Pass Card */
+    .wallet-card {
+      position: relative;
+      border-radius: 30px;
+      padding: 22px;
+      background: linear-gradient(140deg,
+        rgba(56, 189, 248, 0.22) 0%,
+        rgba(255, 255, 255, 0.14) 36%,
+        rgba(129, 140, 248, 0.18) 72%,
+        rgba(196, 255, 77, 0.16) 100%);
+      backdrop-filter: blur(30px) saturate(210%);
+      -webkit-backdrop-filter: blur(30px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.58),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+        0 22px 48px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .wallet-card.frozen {
+      background: linear-gradient(140deg,
+        rgba(251, 113, 133, 0.22) 0%,
+        rgba(255, 255, 255, 0.10) 45%,
+        rgba(15, 23, 42, 0.45) 100%);
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -30%;
+      width: 160%;
+      height: 85%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, transparent 65%);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+
+    .qr-frame {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px;
+      border-radius: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Segmented Glass Control */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.22s var(--spring);
+    }
+
+    .seg-btn.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Glass Switch */
+    .glass-switch {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transition: background 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .glass-switch.on {
+      background: rgba(251, 113, 133, 0.72);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .glass-switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s var(--spring);
+    }
+
+    .glass-switch.on .glass-switch-knob {
+      transform: translateX(22px);
+    }
+
+    /* =========================================================================
+       FLOATING GLASS TOASTS & MODALS
+       ========================================================================= */
+    .toast-stack {
+      position: absolute;
+      top: 72px;
+      left: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .glass-toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.95);
+      transition: opacity 0.25s ease, transform 0.3s var(--spring);
+    }
+
+    .glass-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 6, 16, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 392px;
+      max-height: 84%;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(30, 41, 68, 0.78) 0%, rgba(12, 18, 34, 0.88) 100%);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.42), 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.3s var(--spring);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .glass-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent-lime);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Utility Helpers */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .badge-lime {
+      background: rgba(196, 255, 77, 0.16);
+      color: var(--accent-lime);
+      border: 1px solid rgba(196, 255, 77, 0.32);
+    }
+    .badge-cyan {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .badge-coral {
+      background: rgba(251, 113, 133, 0.18);
+      color: #FDA4AF;
+      border: 1px solid rgba(251, 113, 133, 0.36);
+    }
+    .badge-emerald {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+    }
+    .badge-amber {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-amber);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+
+    .muted { color: var(--text-secondary); }
+    .subtle-text { color: var(--text-muted); }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile App Viewport Frame -->
+  <div id="app-shell" class="app-shell">
+
+    <!-- Ambient Drifting Aurora Orbs behind Glass -->
+    <div class="aurora-layer" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Frosted Top Header -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Apex<span>Fit</span></div>
+          <div id="header-club" class="brand-sub">Downtown Performance Club</div>
+        </div>
+      </div>
+
+      <button id="header-pass-btn" type="button" class="glass-pill" aria-label="Open Digital Pass">
+        <span id="header-dot" class="status-dot"></span>
+        <span id="header-tier">Pro</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-scroll"></main>
+
+    <!-- Floating Glass Toast Stack -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Floating Liquid Glass Pill Bottom Navigation -->
+    <div class="floating-nav-wrap">
+      <nav class="floating-nav" aria-label="Primary Navigation">
+        <button class="nav-item" data-tab="home" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" data-tab="classes" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Classes</span>
+        </button>
+
+        <button class="nav-item" data-tab="pass" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/>
+          </svg>
+          <span>Pass</span>
+        </button>
+
+        <button class="nav-item" data-tab="profile" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Reusable Frosted Glass Modal -->
+    <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div id="modal-sheet" class="modal-sheet"></div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // CONFIGURATION & PLANS
+      // =======================================================================
+      const STORAGE_KEY = 'apexfit_liquid_glass_v1';
+
+      const PLANS = {
+        basic: {
+          id: 'basic',
+          name: 'Basic',
+          price: 29,
+          tagline: 'Essential floor & cardio access',
+          perks: [
+            'Full gym floor & cardio access',
+            'Digital Liquid Pass check-in',
+            '2 group classes per month',
+            'Locker room & rainfall showers'
+          ]
+        },
+        pro: {
+          id: 'pro',
+          name: 'Pro',
+          price: 49,
+          tagline: 'Unlimited classes & recovery',
+          perks: [
+            'Unlimited HIIT, Yoga, Strength & Spin',
+            '24/7 multi-club biometric access',
+            'Infrared sauna & cold plunge suite',
+            '1 complimentary guest pass / month'
+          ]
+        },
+        elite: {
+          id: 'elite',
+          name: 'Elite',
+          price: 79,
+          tagline: 'All-access + personal training',
+          perks: [
+            'Everything included in Pro',
+            '2 monthly 1-on-1 PT sessions',
+            'InBody 3D composition scans',
+            'Unlimited guest passes & laundry'
+          ]
+        }
+      };
+
+      const CATEGORIES = ['All', 'HIIT', 'Strength', 'Yoga', 'Spin'];
+
+      // =======================================================================
+      // UTILITIES
+      // =======================================================================
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getUpcomingDays(count = 7) {
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const now = new Date();
+        const result = [];
+        for (let i = 0; i < count; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          result.push({
+            iso,
+            dayName: i === 0 ? 'Today' : dayNames[d.getDay()],
+            dayNum: d.getDate(),
+            label: `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`
+          });
+        }
+        return result;
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'AF').trim().split(/\s+/);
+        return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'AF';
+      }
+
+      function formatTimestamp(dateVal) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const d = new Date(dateVal);
+        const h = d.getHours();
+        const m = String(d.getMinutes()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const hour12 = h % 12 || 12;
+        return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} • ${hour12}:${m} ${ampm}`;
+      }
+
+      function generateClassesForDays(days) {
+        const templates = [
+          { title: 'Metcon HIIT Burn', trainer: 'Coach Marcus V.', category: 'HIIT', time: '07:00 AM', duration: '45 min', studio: 'Studio A', capacity: 16, taken: 12 },
+          { title: 'Power & Hypertrophy', trainer: 'Elena Rostova', category: 'Strength', time: '09:30 AM', duration: '60 min', studio: 'Iron Lab', capacity: 14, taken: 9 },
+          { title: 'Vinyasa Flow & Mobility', trainer: 'Maya Lin', category: 'Yoga', time: '12:15 PM', duration: '50 min', studio: 'Sky Loft', capacity: 18, taken: 11 },
+          { title: 'Apex Rhythm Spin', trainer: 'Devon Brooks', category: 'Spin', time: '05:30 PM', duration: '45 min', studio: 'Cycle Vault', capacity: 20, taken: 20 },
+          { title: 'Athletic Conditioning', trainer: 'Coach Marcus V.', category: 'HIIT', time: '06:45 PM', duration: '45 min', studio: 'Turf Zone', capacity: 16, taken: 14 },
+          { title: 'Kettlebell Foundations', trainer: 'Elena Rostova', category: 'Strength', time: '08:15 AM', duration: '50 min', studio: 'Iron Lab', capacity: 12, taken: 7 },
+          { title: 'Evening Restore Yoga', trainer: 'Maya Lin', category: 'Yoga', time: '07:30 PM', duration: '45 min', studio: 'Sky Loft', capacity: 15, taken: 6 }
+        ];
+
+        const out = [];
+        days.forEach((day, dIdx) => {
+          const perDay = dIdx % 2 === 0 ? 5 : 4;
+          for (let i = 0; i < perDay; i++) {
+            const tpl = templates[(dIdx + i) % templates.length];
+            out.push({
+              id: `cls-${day.iso}-${i}`,
+              dayIso: day.iso,
+              dayLabel: day.label,
+              title: tpl.title,
+              trainer: tpl.trainer,
+              category: tpl.category,
+              time: tpl.time,
+              duration: tpl.duration,
+              studio: tpl.studio,
+              capacity: tpl.capacity,
+              taken: tpl.taken
+            });
+          }
+        });
+        return out;
+      }
+
+      function createDefaultState() {
+        const days = getUpcomingDays(7);
+        const classes = generateClassesForDays(days);
+        const bookedClassIds = [];
+        const firstOpen = classes.find(c => c.taken < c.capacity);
+        if (firstOpen) {
+          firstOpen.taken += 1;
+          bookedClassIds.push(firstOpen.id);
+        }
+
+        const now = Date.now();
+        return {
+          member: {
+            name: 'Alex Mercer',
+            email: 'alex.mercer@apexfit.io',
+            homeClub: 'Downtown Performance Club',
+            memberId: 'APX-8492-01',
+            planId: 'pro',
+            frozen: false,
+            validUntil: 'Dec 31, 2026',
+            nextBilling: 'Jan 1, 2027'
+          },
+          stats: {
+            monthlyCheckIns: 11,
+            streak: 4,
+            weeklyVisits: 3,
+            weeklyGoal: 4,
+            clubMembersNow: 46,
+            clubMaxCapacity: 120
+          },
+          bookedClassIds,
+          classes,
+          checkInHistory: [
+            { id: 'chk-1', club: 'Downtown Performance Club', timestamp: formatTimestamp(now - 86400000), method: 'Liquid QR Pass' },
+            { id: 'chk-2', club: 'Downtown Performance Club', timestamp: formatTimestamp(now - 86400000 * 3), method: 'Liquid QR Pass' }
+          ],
+          billingHistory: [
+            { id: 'INV-2026-1201', date: 'Dec 1, 2026', planName: 'Pro Membership', amount: 49, status: 'Paid', method: 'Apple Pay •••• 4242' },
+            { id: 'INV-2026-1101', date: 'Nov 1, 2026', planName: 'Pro Membership', amount: 49, status: 'Paid', method: 'Apple Pay •••• 4242' },
+            { id: 'INV-2026-1001', date: 'Oct 1, 2026', planName: 'Basic Membership', amount: 29, status: 'Paid', method: 'Apple Pay •••• 4242' }
+          ]
+        };
+      }
+
+      // =======================================================================
+      // STATE & DEFENSIVE LOCALSTORAGE
+      // =======================================================================
+      let state = loadState();
+      const ui = {
+        activeTab: 'home',
+        selectedDayIso: getUpcomingDays(7)[0].iso,
+        selectedCategory: 'All',
+        profileSubTab: 'checkins',
+        clockTimer: null
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.member || !parsed.stats || !Array.isArray(parsed.classes)) {
+            return createDefaultState();
+          }
+          const todayIso = getUpcomingDays(1)[0].iso;
+          if (!parsed.classes.some(c => c.dayIso === todayIso)) {
+            parsed.classes = generateClassesForDays(getUpcomingDays(7));
+            parsed.bookedClassIds = [];
+          }
+          return parsed;
+        } catch (_) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          // Ignore storage quota / private mode errors gracefully
+        }
+      }
+
+      // =======================================================================
+      // PURE-JS DETERMINISTIC SVG QR CODE
+      // =======================================================================
+      function buildQrSvg(seed) {
+        const size = 21;
+        const grid = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function placeFinder(r0, c0) {
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 7; c++) {
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[r0 + r][c0 + c] = border || center;
+            }
+          }
+        }
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+
+        let hash = 2166136261;
+        for (let i = 0; i < seed.length; i++) {
+          hash ^= seed.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        function nextBit() {
+          hash ^= hash << 13;
+          hash ^= hash >>> 17;
+          hash ^= hash << 5;
+          return (hash >>> 0) % 2 === 0;
+        }
+
+        function isReserved(r, c) {
+          return (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8) || r === 6 || c === 6;
+        }
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isReserved(r, c)) grid[r][c] = nextBit();
+          }
+        }
+
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c]) {
+              rects += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" rx="0.22" fill="#050814"/>`;
+            }
+          }
+        }
+
+        return `<svg viewBox="0 0 ${size + 2} ${size + 2}" width="164" height="164" role="img" aria-label="Digital Member QR Code">${rects}</svg>`;
+      }
+
+      // =======================================================================
+      // TOASTS & MODALS
+      // =======================================================================
+      function showToast(message, tone = 'success') {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+
+        const dotColor = {
+          success: '#C4FF4D',
+          info: '#38BDF8',
+          warning: '#FBBF24',
+          error: '#FB7185'
+        }[tone] || '#38BDF8';
+
+        const el = document.createElement('div');
+        el.className = 'glass-toast';
+        el.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${dotColor};box-shadow:0 0 10px ${dotColor};flex-shrink:0;"></span><span>${esc(message)}</span>`;
+        stack.appendChild(el);
+
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => {
+          el.classList.remove('show');
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function openModal(html) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const sheet = document.getElementById('modal-sheet');
+        if (!backdrop || !sheet) return;
+        sheet.innerHTML = html;
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      // =======================================================================
+      // ACTIONS
+      // =======================================================================
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        if (ui.clockTimer) {
+          clearInterval(ui.clockTimer);
+          ui.clockTimer = null;
+        }
+        render();
+        const main = document.getElementById('main-content');
+        if (main) main.scrollTop = 0;
+      }
+
+      function toggleBookClass(classId) {
+        const cls = state.classes.find(c => c.id === classId);
+        if (!cls) return;
+
+        const isBooked = state.bookedClassIds.includes(classId);
+        if (isBooked) {
+          state.bookedClassIds = state.bookedClassIds.filter(id => id !== classId);
+          cls.taken = Math.max(0, cls.taken - 1);
+          saveState();
+          render();
+          showToast(`Canceled "${cls.title}"`, 'info');
+          return;
+        }
+
+        if (state.member.frozen) {
+          showToast('Unfreeze your membership to book classes.', 'warning');
+          return;
+        }
+
+        if (cls.taken >= cls.capacity) {
+          showToast('This class is currently full.', 'error');
+          return;
+        }
+
+        state.bookedClassIds.push(classId);
+        cls.taken += 1;
+        saveState();
+        render();
+        showToast(`Booked ${cls.title}!`, 'success');
+      }
+
+      function simulateCheckIn() {
+        if (state.member.frozen) {
+          showToast('Check-in blocked: Membership is frozen.', 'error');
+          return;
+        }
+
+        state.stats.monthlyCheckIns += 1;
+        state.stats.streak += 1;
+        state.stats.weeklyVisits = Math.min(state.stats.weeklyGoal, state.stats.weeklyVisits + 1);
+        state.stats.clubMembersNow = Math.min(state.stats.clubMaxCapacity, state.stats.clubMembersNow + 1);
+
+        state.checkInHistory.unshift({
+          id: `chk-${Date.now()}`,
+          club: state.member.homeClub,
+          timestamp: formatTimestamp(new Date()),
+          method: 'Liquid QR Pass'
+        });
+
+        saveState();
+        render();
+        showToast('Checked in! Crush your workout.', 'success');
+      }
+
+      function toggleFreeze() {
+        state.member.frozen = !state.member.frozen;
+        saveState();
+        render();
+        showToast(
+          state.member.frozen ? 'Membership frozen. Access paused.' : 'Membership reactivated!',
+          state.member.frozen ? 'warning' : 'success'
+        );
+      }
+
+      function switchPlan(planId) {
+        const plan = PLANS[planId];
+        if (!plan || state.member.planId === planId) {
+          closeModal();
+          return;
+        }
+        state.member.planId = planId;
+        state.billingHistory.unshift({
+          id: `INV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+          date: formatTimestamp(new Date()).split('•')[0].trim(),
+          planName: `${plan.name} Membership (Upgrade)`,
+          amount: plan.price,
+          status: 'Paid',
+          method: 'Apple Pay •••• 4242'
+        });
+        saveState();
+        closeModal();
+        render();
+        showToast(`Switched to ${plan.name} ($${plan.price}/mo)`, 'success');
+      }
+
+      // =======================================================================
+      // TAB RENDERERS
+      // =======================================================================
+      function renderChrome() {
+        const plan = PLANS[state.member.planId] || PLANS.pro;
+        const clubEl = document.getElementById('header-club');
+        const tierEl = document.getElementById('header-tier');
+        const dotEl = document.getElementById('header-dot');
+
+        if (clubEl) clubEl.textContent = state.member.homeClub;
+        if (tierEl) tierEl.textContent = state.member.frozen ? 'Frozen' : plan.name;
+        if (dotEl) dotEl.className = `status-dot${state.member.frozen ? ' frozen' : ''}`;
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === ui.activeTab);
+        });
+      }
+
+      function renderHome() {
+        const plan = PLANS[state.member.planId] || PLANS.pro;
+        const pct = Math.min(100, Math.round((state.stats.clubMembersNow / state.stats.clubMaxCapacity) * 100));
+        const crowdLabel = pct < 45 ? 'Chill' : pct < 75 ? 'Moderate' : 'Busy';
+        const crowdBadge = pct < 45 ? 'badge-emerald' : pct < 75 ? 'badge-amber' : 'badge-coral';
+        const barColor = pct < 45 ? '#34D399' : pct < 75 ? '#FBBF24' : '#FB7185';
+
+        const radius = 28;
+        const circumference = 2 * Math.PI * radius;
+        const ratio = Math.min(1, state.stats.weeklyVisits / Math.max(1, state.stats.weeklyGoal));
+        const offset = circumference * (1 - ratio);
+
+        const booked = state.classes.filter(c => state.bookedClassIds.includes(c.id));
+        const bookedHtml = booked.length
+          ? booked.map(c => `
+              <div class="glass-panel" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                    <span class="badge badge-lime">${esc(c.category)}</span>
+                    <span class="muted" style="font-size:11.5px;">${esc(c.dayLabel)}</span>
+                  </div>
+                  <div class="truncate" style="font-size:14.5px;font-weight:750;">${esc(c.title)}</div>
+                  <div class="muted" style="font-size:12px;margin-top:2px;">${esc(c.time)} • ${esc(c.studio)}</div>
+                </div>
+                <button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-danger">Cancel</button>
+              </div>
+            `).join('')
+          : `
+              <div class="glass-panel" style="padding:22px;text-align:center;">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">No upcoming classes yet</div>
+                <div class="muted" style="font-size:12.5px;margin-bottom:14px;">Reserve your spot in HIIT, Strength, Yoga, or Spin.</div>
+                <button data-action="go-classes" type="button" class="btn-glass-primary" style="padding:10px 18px;font-size:13px;">Browse Schedule</button>
+              </div>
+            `;
+
+        return `
+          <div class="tab-view">
+            <!-- Greeting Row -->
+            <div class="section-row" style="align-items:flex-start;">
+              <div>
+                <div class="muted" style="font-size:12.5px;font-weight:500;">Good to see you,</div>
+                <h1 style="margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.025em;">${esc(state.member.name.split(' ')[0])}</h1>
+              </div>
+              <span class="badge ${state.member.frozen ? 'badge-coral' : 'badge-lime'}" style="padding:6px 12px;font-size:11px;">
+                ${state.member.frozen ? 'Paused' : `${esc(plan.name)} Tier`}
+              </span>
+            </div>
+
+            <!-- Live Club Capacity Glass Card -->
+            <div class="glass-panel" style="padding:16px 18px;">
+              <div class="section-row" style="margin-bottom:10px;">
+                <div>
+                  <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Live Club Capacity</div>
+                  <div style="font-size:15px;font-weight:750;margin-top:2px;">${state.stats.clubMembersNow} <span class="muted" style="font-size:12.5px;font-weight:500;">/ ${state.stats.clubMaxCapacity} members inside</span></div>
+                </div>
+                <span class="badge ${crowdBadge}">${crowdLabel} • ${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;background:${barColor};color:${barColor};"></div>
+              </div>
+            </div>
+
+            <!-- Quick-Action Digital Pass Hero Tile -->
+            <button data-action="go-pass" type="button" class="hero-pass-tile">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="hero-pass-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+                    <path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:16px;font-weight:800;letter-spacing:-0.01em;">Open Liquid Pass</div>
+                  <div class="muted" style="font-size:12.5px;margin-top:2px;">Tap to scan QR at club entrance</div>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-lime);flex-shrink:0;">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+
+            <!-- Monthly Activity & Weekly Goal Grid -->
+            <div class="glass-panel" style="padding:16px 18px;">
+              <div class="section-row" style="margin-bottom:14px;">
+                <h2 class="section-title">Monthly Activity</h2>
+                <span class="muted" style="font-size:12px;">Goal: ${state.stats.weeklyVisits}/${state.stats.weeklyGoal} this week</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;">
+                  <div class="glass-subtle" style="padding:12px;">
+                    <div class="muted" style="font-size:11px;font-weight:600;">Check-Ins</div>
+                    <div style="font-size:24px;font-weight:800;margin-top:2px;">${state.stats.monthlyCheckIns}</div>
+                    <div style="font-size:10.5px;color:var(--accent-emerald);font-weight:650;">This month</div>
+                  </div>
+                  <div class="glass-subtle" style="padding:12px;">
+                    <div class="muted" style="font-size:11px;font-weight:600;">Active Streak</div>
+                    <div style="font-size:24px;font-weight:800;color:var(--accent-lime);margin-top:2px;">${state.stats.streak}<span style="font-size:13px;color:#FFF;margin-left:3px;">d</span></div>
+                    <div class="muted" style="font-size:10.5px;font-weight:600;">On fire</div>
+                  </div>
+                </div>
+
+                <!-- Circular Weekly Progress Ring -->
+                <div style="position:relative;width:70px;height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                  <svg width="70" height="70" viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="${radius}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
+                    <circle class="ring-circle" cx="35" cy="35" r="${radius}" fill="none" stroke="#C4FF4D" stroke-width="6" stroke-linecap="round"
+                      stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" style="filter:drop-shadow(0 0 6px rgba(196,255,77,0.55));"/>
+                  </svg>
+                  <span style="position:absolute;font-size:13px;font-weight:800;">${Math.round(ratio * 100)}%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming Classes -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="section-row">
+                <h2 class="section-title">Upcoming Classes</h2>
+                <button data-action="go-classes" type="button" class="link-accent">See All</button>
+              </div>
+              ${bookedHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderClasses() {
+        const days = getUpcomingDays(7);
+        if (!days.some(d => d.iso === ui.selectedDayIso)) ui.selectedDayIso = days[0].iso;
+
+        const filtered = state.classes.filter(c =>
+          c.dayIso === ui.selectedDayIso && (ui.selectedCategory === 'All' || c.category === ui.selectedCategory)
+        );
+
+        const dayPills = days.map(d => `
+          <button data-action="select-day" data-day="${d.iso}" type="button" class="day-pill ${d.iso === ui.selectedDayIso ? 'active' : ''}">
+            <span style="font-size:11px;font-weight:650;opacity:0.8;">${d.dayName}</span>
+            <span style="font-size:16px;font-weight:800;">${d.dayNum}</span>
+          </button>
+        `).join('');
+
+        const catPills = CATEGORIES.map(cat => `
+          <button data-action="select-category" data-category="${cat}" type="button" class="cat-pill ${cat === ui.selectedCategory ? 'active' : ''}">
+            ${cat}
+          </button>
+        `).join('');
+
+        const listHtml = filtered.length
+          ? filtered.map(c => {
+              const isBooked = state.bookedClassIds.includes(c.id);
+              const left = Math.max(0, c.capacity - c.taken);
+              const isFull = left === 0 && !isBooked;
+              const spotColor = isFull ? '#FB7185' : left <= 3 ? '#FBBF24' : '#34D399';
+
+              let actionBtn = '';
+              if (isBooked) {
+                actionBtn = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-danger">Cancel</button>`;
+              } else if (isFull) {
+                actionBtn = `<button disabled type="button" class="btn-glass-secondary" style="padding:9px 14px;">Full</button>`;
+              } else {
+                actionBtn = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-primary" style="padding:9px 16px;font-size:12.5px;border-radius:14px;">Book Spot</button>`;
+              }
+
+              return `
+                <div class="glass-panel" style="padding:16px;${isBooked ? 'border-color:rgba(196,255,77,0.45);' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                        <span class="badge badge-cyan">${esc(c.category)}</span>
+                        <span class="muted" style="font-size:11px;">${esc(c.studio)}</span>
+                        ${isBooked ? '<span class="badge badge-lime">Booked</span>' : ''}
+                      </div>
+                      <div style="font-size:15.5px;font-weight:750;">${esc(c.title)}</div>
+                      <div class="muted" style="font-size:12px;margin-top:2px;">with ${esc(c.trainer)}</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0;">
+                      <div style="font-size:14px;font-weight:800;">${esc(c.time)}</div>
+                      <div class="muted" style="font-size:11px;margin-top:2px;">${esc(c.duration)}</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:${spotColor};">
+                      <span style="width:7px;height:7px;border-radius:50%;background:${spotColor};box-shadow:0 0 8px ${spotColor};"></span>
+                      <span>${isFull ? '0 spots left' : `${left} of ${c.capacity} spots left`}</span>
+                    </div>
+                    ${actionBtn}
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `
+              <div class="glass-panel" style="padding:28px;text-align:center;">
+                <div style="font-size:14.5px;font-weight:750;">No classes for this filter</div>
+                <div class="muted" style="font-size:12.5px;margin-top:4px;">Try another category or date above.</div>
+              </div>
+            `;
+
+        return `
+          <div class="tab-view">
+            <div>
+              <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Class Schedule</h1>
+              <div class="muted" style="font-size:12.5px;margin-top:2px;">Reserve spots up to 7 days ahead</div>
+            </div>
+            <div class="h-scroll">${dayPills}</div>
+            <div class="h-scroll">${catPills}</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">${listHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderPass() {
+        const plan = PLANS[state.member.planId] || PLANS.pro;
+        const frozen = state.member.frozen;
+        const qr = buildQrSvg(`${state.member.memberId}-${state.member.planId}`);
+
+        return `
+          <div class="tab-view">
+            <div style="text-align:center;">
+              <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Digital Pass</h1>
+              <div class="muted" style="font-size:12.5px;margin-top:2px;">Hold near turnstile scanner for instant entry</div>
+            </div>
+
+            <!-- Refractive Liquid Glass Wallet Card -->
+            <div class="wallet-card ${frozen ? 'frozen' : ''}">
+              <div class="section-row" style="margin-bottom:18px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="brand-icon" style="width:28px;height:28px;border-radius:9px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                  </div>
+                  <span style="font-size:13.5px;font-weight:800;letter-spacing:0.05em;">APEXFIT PASS</span>
+                </div>
+                <span class="badge ${frozen ? 'badge-coral' : 'badge-emerald'}">${frozen ? 'Frozen' : 'Active'}</span>
+              </div>
+
+              <!-- High-Contrast QR Container -->
+              <div style="display:flex;flex-direction:column;align-items:center;margin:14px 0;">
+                <div class="qr-frame" style="${frozen ? 'opacity:0.35;filter:grayscale(1);' : ''}">
+                  ${qr}
+                </div>
+                ${frozen ? '<div style="margin-top:10px;font-size:12px;font-weight:700;color:#FDA4AF;">Pass Disabled While Frozen</div>' : ''}
+                <div class="glass-pill" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent-lime);">
+                  <span class="status-dot ${frozen ? 'frozen' : ''}"></span>
+                  <span id="pass-live-clock">--:--:--</span>
+                </div>
+              </div>
+
+              <!-- Member Info Grid -->
+              <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div>
+                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Member</div>
+                  <div class="truncate" style="font-size:14px;font-weight:750;margin-top:2px;">${esc(state.member.name)}</div>
+                </div>
+                <div>
+                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Member ID</div>
+                  <div style="font-size:13.5px;font-weight:700;font-family:ui-monospace,monospace;margin-top:2px;">${esc(state.member.memberId)}</div>
+                </div>
+                <div>
+                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Tier</div>
+                  <div style="font-size:14px;font-weight:750;color:var(--accent-lime);margin-top:2px;">${esc(plan.name)} Plan</div>
+                </div>
+                <div>
+                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Valid Thru</div>
+                  <div style="font-size:14px;font-weight:750;margin-top:2px;">${esc(state.member.validUntil)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulate Gym Check-In CTA -->
+            <button data-action="simulate-checkin" type="button" class="${frozen ? 'btn-glass-secondary' : 'btn-glass-primary'}" style="width:100%;padding:15px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>Simulate Gym Check-In</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderProfile() {
+        const plan = PLANS[state.member.planId] || PLANS.pro;
+        const frozen = state.member.frozen;
+
+        const historyRows = ui.profileSubTab === 'checkins'
+          ? (state.checkInHistory.length
+              ? state.checkInHistory.map(h => `
+                  <div class="glass-subtle" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div style="min-width:0;">
+                      <div class="truncate" style="font-size:13px;font-weight:700;">${esc(h.club)}</div>
+                      <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(h.timestamp)}</div>
+                    </div>
+                    <span class="badge badge-emerald" style="flex-shrink:0;">${esc(h.method)}</span>
+                  </div>
+                `).join('')
+              : `<div class="muted" style="text-align:center;font-size:12.5px;padding:14px;">No check-ins recorded yet.</div>`)
+          : state.billingHistory.map(inv => `
+              <button data-action="view-invoice" data-id="${esc(inv.id)}" type="button" class="glass-subtle" style="width:100%;text-align:left;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="min-width:0;">
+                  <div class="truncate" style="font-size:13px;font-weight:700;">${esc(inv.planName)}</div>
+                  <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(inv.date)} • ${esc(inv.id)}</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-size:13.5px;font-weight:800;">$${inv.amount}.00</div>
+                  <div style="font-size:11px;font-weight:700;color:var(--accent-lime);">Receipt →</div>
+                </div>
+              </button>
+            `).join('');
+
+        return `
+          <div class="tab-view">
+            <!-- Profile Glass Card -->
+            <div class="glass-panel" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;align-items:center;gap:13px;min-width:0;">
+                <div style="width:50px;height:50px;border-radius:18px;background:linear-gradient(135deg,rgba(196,255,77,0.28),rgba(56,189,248,0.26));border:1px solid rgba(255,255,255,0.34);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--accent-lime);flex-shrink:0;">
+                  ${esc(getInitials(state.member.name))}
+                </div>
+                <div style="min-width:0;">
+                  <div class="truncate" style="font-size:16px;font-weight:800;">${esc(state.member.name)}</div>
+                  <div class="muted truncate" style="font-size:12px;">${esc(state.member.email)}</div>
+                  <div style="font-size:11.5px;color:var(--accent-cyan);margin-top:2px;" class="truncate">${esc(state.member.homeClub)}</div>
+                </div>
+              </div>
+              <button data-action="open-edit-profile" type="button" class="btn-glass-secondary" style="flex-shrink:0;">Edit</button>
+            </div>
+
+            <!-- Membership Plan Card -->
+            <div class="glass-panel" style="padding:16px 18px;">
+              <div class="section-row" style="align-items:flex-start;">
+                <div>
+                  <div class="subtle-text" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Active Membership</div>
+                  <div style="font-size:20px;font-weight:800;margin-top:2px;">${esc(plan.name)} <span style="color:var(--accent-lime);">$${plan.price}<span class="muted" style="font-size:12px;font-weight:500;">/mo</span></span></div>
+                  <div class="muted" style="font-size:12px;margin-top:2px;">Next billing: ${esc(state.member.nextBilling)}</div>
+                </div>
+                <button data-action="open-plan-switcher" type="button" class="btn-glass-primary" style="padding:9px 14px;font-size:12px;border-radius:14px;">Switch Plan</button>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:7px;">
+                ${plan.perks.map(p => `
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(248,250,252,0.88);">
+                    <span style="color:var(--accent-lime);font-weight:800;">✓</span>
+                    <span>${esc(p)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Freeze Membership Switch -->
+            <div class="glass-panel" style="padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+              <div>
+                <div style="font-size:14.5px;font-weight:750;">Freeze Membership</div>
+                <div class="muted" style="font-size:12px;margin-top:2px;">Pause billing & disable club check-ins</div>
+              </div>
+              <button data-action="toggle-freeze" type="button" role="switch" aria-checked="${frozen}" class="glass-switch ${frozen ? 'on' : ''}">
+                <span class="glass-switch-knob"></span>
+              </button>
+            </div>
+
+            <!-- Check-In & Billing Segmented History -->
+            <div class="glass-panel" style="padding:16px;">
+              <div class="segmented-control" style="margin-bottom:12px;">
+                <button data-action="profile-subtab" data-subtab="checkins" type="button" class="seg-btn ${ui.profileSubTab === 'checkins' ? 'active' : ''}">
+                  Check-Ins (${state.checkInHistory.length})
+                </button>
+                <button data-action="profile-subtab" data-subtab="billing" type="button" class="seg-btn ${ui.profileSubTab === 'billing' ? 'active' : ''}">
+                  Billing (${state.billingHistory.length})
+                </button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">
+                ${historyRows}
+              </div>
+            </div>
+
+            <!-- Reset Demo Data -->
+            <div style="text-align:center;padding:4px 0 8px;">
+              <button data-action="open-reset" type="button" class="muted" style="font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:4px;">
+                Reset Demo Data
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // =======================================================================
+      // MODALS
+      // =======================================================================
+      function showEditProfileModal() {
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="section-row">
+              <h3 style="margin:0;font-size:17px;font-weight:800;">Edit Profile</h3>
+              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
+            </div>
+            <form id="edit-profile-form" style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Full Name</label>
+                <input name="name" type="text" required class="glass-input" value="${esc(state.member.name)}" />
+              </div>
+              <div>
+                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Email Address</label>
+                <input name="email" type="email" required class="glass-input" value="${esc(state.member.email)}" />
+              </div>
+              <div>
+                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Home Club</label>
+                <input name="homeClub" type="text" required class="glass-input" value="${esc(state.member.homeClub)}" />
+              </div>
+              <div>
+                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Weekly Visit Goal (1–7)</label>
+                <input name="weeklyGoal" type="number" min="1" max="7" required class="glass-input" value="${state.stats.weeklyGoal}" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
+                <button data-action="close-modal" type="button" class="btn-glass-secondary">Cancel</button>
+                <button type="submit" class="btn-glass-primary" style="padding:11px;">Save</button>
+              </div>
+            </form>
+          </div>
+        `);
+
+        const form = document.getElementById('edit-profile-form');
+        if (form) {
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            state.member.name = String(fd.get('name') || '').trim() || state.member.name;
+            state.member.email = String(fd.get('email') || '').trim() || state.member.email;
+            state.member.homeClub = String(fd.get('homeClub') || '').trim() || state.member.homeClub;
+            const goal = parseInt(String(fd.get('weeklyGoal') || '4'), 10);
+            if (!Number.isNaN(goal) && goal >= 1 && goal <= 7) {
+              state.stats.weeklyGoal = goal;
+            }
+            saveState();
+            closeModal();
+            render();
+            showToast('Profile saved!', 'success');
+          });
+        }
+      }
+
+      function showPlanSwitcherModal() {
+        const cards = Object.values(PLANS).map(p => {
+          const current = p.id === state.member.planId;
+          return `
+            <div class="glass-subtle" style="padding:14px;${current ? 'border-color:rgba(196,255,77,0.55);background:rgba(196,255,77,0.08);' : ''}">
+              <div class="section-row" style="margin-bottom:8px;">
+                <div>
+                  <div style="font-size:15px;font-weight:800;">${esc(p.name)}</div>
+                  <div class="muted" style="font-size:11.5px;">${esc(p.tagline)}</div>
+                </div>
+                <div style="font-size:17px;font-weight:800;color:var(--accent-lime);">$${p.price}<span class="muted" style="font-size:11px;">/mo</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:rgba(241,245,249,0.82);margin-bottom:10px;">
+                ${p.perks.map(pk => `<div>• ${esc(pk)}</div>`).join('')}
+              </div>
+              <button data-action="select-plan" data-plan="${p.id}" type="button" ${current ? 'disabled' : ''} class="${current ? 'btn-glass-secondary' : 'btn-glass-primary'}" style="width:100%;padding:10px;font-size:12.5px;">
+                ${current ? 'Current Active Plan' : `Switch to ${p.name}`}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="section-row">
+              <h3 style="margin:0;font-size:17px;font-weight:800;">Choose Plan</h3>
+              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
+            </div>
+            ${cards}
+          </div>
+        `);
+      }
+
+      function showInvoiceModal(invId) {
+        const inv = state.billingHistory.find(i => i.id === invId);
+        if (!inv) return;
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="section-row">
+              <h3 style="margin:0;font-size:17px;font-weight:800;">Invoice Receipt</h3>
+              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
+            </div>
+            <div class="glass-subtle" style="padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13px;">
+              <div class="section-row"><span class="muted">Invoice ID</span><span style="font-family:ui-monospace,monospace;font-weight:700;">${esc(inv.id)}</span></div>
+              <div class="section-row"><span class="muted">Date</span><span style="font-weight:650;">${esc(inv.date)}</span></div>
+              <div class="section-row"><span class="muted">Plan</span><span style="font-weight:650;">${esc(inv.planName)}</span></div>
+              <div class="section-row"><span class="muted">Method</span><span style="font-weight:650;">${esc(inv.method)}</span></div>
+              <div class="section-row"><span class="muted">Status</span><span style="color:var(--accent-emerald);font-weight:750;">${esc(inv.status)}</span></div>
+              <div class="section-row" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
+                <span style="font-weight:750;">Total Paid</span>
+                <span style="font-size:18px;font-weight:800;color:var(--accent-lime);">$${inv.amount}.00</span>
+              </div>
+            </div>
+            <button data-action="close-modal" type="button" class="btn-glass-primary" style="width:100%;padding:12px;">Done</button>
+          </div>
+        `);
+      }
+
+      function showResetModal() {
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <h3 style="margin:0;font-size:17px;font-weight:800;">Reset Demo Data?</h3>
+            <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">This restores default classes, check-in history, profile details, and membership status.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button data-action="close-modal" type="button" class="btn-glass-secondary">Cancel</button>
+              <button data-action="confirm-reset" type="button" class="btn-glass-danger" style="padding:11px;font-size:13px;">Reset All</button>
+            </div>
+          </div>
+        `);
+      }
+
+      // =======================================================================
+      // RENDER & EVENTS
+      // =======================================================================
+      function startClock() {
+        const tick = () => {
+          const el = document.getElementById('pass-live-clock');
+          if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        };
+        tick();
+        ui.clockTimer = setInterval(tick, 1000);
+      }
+
+      function render() {
+        renderChrome();
+        const main = document.getElementById('main-content');
+        if (!main) return;
+
+        if (ui.activeTab === 'home') main.innerHTML = renderHome();
+        else if (ui.activeTab === 'classes') main.innerHTML = renderClasses();
+        else if (ui.activeTab === 'pass') {
+          main.innerHTML = renderPass();
+          startClock();
+        } else if (ui.activeTab === 'profile') main.innerHTML = renderProfile();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tab) switchTab(btn.dataset.tab);
+          });
+        });
+
+        const headerBtn = document.getElementById('header-pass-btn');
+        if (headerBtn) headerBtn.addEventListener('click', () => switchTab('pass'));
+
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) closeModal();
+          });
+        }
+
+        document.getElementById('app-shell').addEventListener('click', e => {
+          const el = e.target.closest('[data-action]');
+          if (!el) return;
+          const action = el.dataset.action;
+
+          switch (action) {
+            case 'go-pass': switchTab('pass'); break;
+            case 'go-classes': switchTab('classes'); break;
+            case 'toggle-book': toggleBookClass(el.dataset.id); break;
+            case 'select-day': ui.selectedDayIso = el.dataset.day; render(); break;
+            case 'select-category': ui.selectedCategory = el.dataset.category; render(); break;
+            case 'simulate-checkin': simulateCheckIn(); break;
+            case 'toggle-freeze': toggleFreeze(); break;
+            case 'profile-subtab': ui.profileSubTab = el.dataset.subtab; render(); break;
+            case 'open-edit-profile': showEditProfileModal(); break;
+            case 'open-plan-switcher': showPlanSwitcherModal(); break;
+            case 'select-plan': switchPlan(el.dataset.plan); break;
+            case 'view-invoice': showInvoiceModal(el.dataset.id); break;
+            case 'open-reset': showResetModal(); break;
+            case 'confirm-reset':
+              try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+              state = createDefaultState();
+              saveState();
+              closeModal();
+              switchTab('home');
+              showToast('Demo data restored.', 'info');
+              break;
+            case 'close-modal': closeModal(); break;
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
