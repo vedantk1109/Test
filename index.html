@@ -1,41 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ApexFit — Liquid Glass Gym Membership</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ApexFit — Gym Membership</title>
   <style>
     /* =========================================================================
-       LIQUID GLASS DESIGN SYSTEM (iOS 26 / visionOS Inspired)
+       DESIGN TOKENS — ULTRA-MINIMAL MONOCHROME (LIGHT DEFAULT + DARK MODE)
        ========================================================================= */
     :root {
-      --bg-base: #050814;
-      --text-primary: #F8FAFC;
-      --text-secondary: rgba(241, 245, 249, 0.72);
-      --text-muted: rgba(203, 213, 225, 0.56);
+      /* Palette: Light Mode */
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --subtle: #F4F4F5;
+      --border: #E4E4E7;
+      --ink: #111111;
+      --ink-inverse: #FFFFFF;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
 
-      --accent-lime: #C4FF4D;
-      --accent-cyan: #38BDF8;
-      --accent-violet: #818CF8;
-      --accent-teal: #14B8A6;
-      --accent-amber: #FBBF24;
-      --accent-coral: #FB7185;
-      --accent-emerald: #34D399;
+      /* Functional Status Colors Only */
+      --status-active: #16A34A;
+      --status-frozen: #D97706;
+      --status-error: #DC2626;
 
-      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
-      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 100%);
-      --glass-bg-subtle: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
-      --glass-border: 1px solid rgba(255, 255, 255, 0.22);
-      --glass-border-subtle: 1px solid rgba(255, 255, 255, 0.14);
-      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42),
-                      inset 0 -1px 2px rgba(255, 255, 255, 0.06),
-                      0 14px 36px rgba(0, 0, 0, 0.35);
-      --glass-blur: blur(26px) saturate(185%);
+      /* Spacing Scale (4px / 8px) */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
 
-      --spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      /* Uniform Radii & Borders */
+      --radius-card: 8px;
+      --radius-btn: 6px;
+      --border-hairline: 1px solid var(--border);
+
+      /* Layout */
+      --max-width: 640px;
+      --header-height: 56px;
+      --nav-height: 64px;
+
+      /* Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    [data-theme="dark"] {
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --subtle: #1C1C1F;
+      --border: #27272A;
+      --ink: #FAFAFA;
+      --ink-inverse: #0A0A0A;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+    }
+
+    /* =========================================================================
+       CROSS-PLATFORM NORMALIZATION & BASE
+       ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -44,861 +70,677 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #02040A;
-      color: var(--text-primary);
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
       font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow: hidden;
     }
 
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* =========================================================================
-       MOBILE VIEWPORT FRAME & ATMOSPHERIC AURORA ORBS
-       ========================================================================= */
-    .app-shell {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      background: var(--bg-base);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      isolation: isolate;
-    }
-
-    @media (min-width: 520px) {
-      .app-shell {
-        max-width: 430px;
-        height: min(870px, 94dvh);
-        border-radius: 44px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        box-shadow:
-          inset 0 1px 2px rgba(255, 255, 255, 0.35),
-          0 32px 90px rgba(0, 0, 0, 0.82),
-          0 0 0 8px rgba(255, 255, 255, 0.03);
-      }
-    }
-
-    /* Drifting Ambient Aurora Layer behind the glass */
-    .aurora-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #0D1530 0%, #050814 68%);
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(78px);
-      opacity: 0.44;
-      will-change: transform;
-    }
-
-    .orb-1 {
-      width: 290px;
-      height: 290px;
-      background: #38BDF8;
-      top: -60px;
-      left: -70px;
-      animation: drift1 18s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 260px;
-      height: 260px;
-      background: #B8FF3B;
-      top: 26%;
-      right: -95px;
-      opacity: 0.28;
-      animation: drift2 22s ease-in-out infinite alternate;
-    }
-
-    .orb-3 {
-      width: 310px;
-      height: 310px;
-      background: #818CF8;
-      bottom: 12%;
-      left: -80px;
-      opacity: 0.36;
-      animation: drift3 20s ease-in-out infinite alternate;
-    }
-
-    .orb-4 {
-      width: 240px;
-      height: 240px;
-      background: #14B8A6;
-      bottom: -50px;
-      right: -40px;
-      opacity: 0.34;
-      animation: drift4 16s ease-in-out infinite alternate;
-    }
-
-    @keyframes drift1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, 55px) scale(1.12); }
-    }
-    @keyframes drift2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-50px, 65px) scale(1.15); }
-    }
-    @keyframes drift3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(60px, -45px) scale(1.08); }
-    }
-    @keyframes drift4 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-45px, -55px) scale(1.14); }
-    }
-
-    /* =========================================================================
-       CORE LIQUID GLASS PRIMITIVES
-       ========================================================================= */
-    .glass-panel {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: 26px;
-      overflow: hidden;
-    }
-
-    .glass-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 65%);
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .glass-subtle {
-      background: var(--glass-bg-subtle);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: var(--glass-border-subtle);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
-      border-radius: 18px;
-    }
-
-    .glass-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--text-primary);
-      transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    /* Normalize interactive elements identically across all OS/browsers */
+    button, input, select, textarea {
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      margin: 0;
+      padding: 0;
+      outline: none;
     }
 
     button {
-      font-family: inherit;
       cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-      padding: 0;
+      user-select: none;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.96);
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
     button:disabled {
       cursor: not-allowed;
-      opacity: 0.5;
+      opacity: 0.45;
     }
 
-    /* Glossy Primary CTA Button */
-    .btn-glass-primary {
+    /* Custom Minimal Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       UNIFIED RESPONSIVE SHELL (IDENTICAL ON MOBILE, TABLET & DESKTOP)
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: var(--max-width);
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
       position: relative;
+    }
+
+    @media (min-width: 641px) {
+      .app-shell {
+        border-left: var(--border-hairline);
+        border-right: var(--border-hairline);
+      }
+    }
+
+    /* Persistent Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--header-height);
+      background-color: var(--surface);
+      border-bottom: var(--border-hairline);
+      padding: 0 var(--sp-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .wordmark {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-btn);
+      border: var(--border-hairline);
+      background-color: var(--subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 18px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #061006;
-      background: linear-gradient(135deg, #D5FF75 0%, #B8FF3B 52%, #8CEB22 100%);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.85),
-        0 10px 26px rgba(184, 255, 59, 0.32);
-      transition: transform 0.22s var(--spring), box-shadow 0.22s ease, filter 0.22s ease;
-      overflow: hidden;
+      border-radius: var(--radius-btn);
+      color: var(--ink);
     }
 
-    .btn-glass-primary::after {
+    .theme-btn:hover {
+      background-color: var(--subtle);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: var(--sp-5) var(--sp-4) calc(var(--nav-height) + var(--sp-8) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    /* Persistent Bottom Navigation Bar */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: var(--max-width);
+      background-color: var(--surface);
+      border-top: var(--border-hairline);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: 641px) {
+      .bottom-nav {
+        border-left: var(--border-hairline);
+        border-right: var(--border-hairline);
+      }
+    }
+
+    .nav-tab {
+      min-height: var(--nav-height);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .nav-tab.active::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 46%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
-      pointer-events: none;
-    }
-
-    .btn-glass-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 15px;
-      font-size: 12.5px;
-      font-weight: 650;
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32);
-      transition: transform 0.2s var(--spring), background 0.2s ease;
-    }
-
-    .btn-glass-danger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #FDA4AF;
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.34);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
-      transition: transform 0.2s var(--spring), background 0.2s ease;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background-color: var(--ink);
     }
 
     /* =========================================================================
-       HEADER & MAIN SCROLL CONTAINER
+       MINIMALIST PRIMITIVES (CARDS, BUTTONS, DOTS, LISTS)
        ========================================================================= */
-    .app-header {
-      position: relative;
-      z-index: 15;
-      padding: 14px 18px 12px;
+    .card {
+      background-color: var(--surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: var(--sp-4);
+    }
+
+    .card-flush {
+      background-color: var(--surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .row-between {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(180deg, rgba(5, 8, 20, 0.72) 0%, rgba(5, 8, 20, 0.22) 100%);
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-      flex-shrink: 0;
+      gap: var(--sp-3);
     }
 
-    .brand-wrap {
+    .row-start {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--sp-3);
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(196, 255, 77, 0.92), rgba(56, 189, 248, 0.85));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #050814;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 6px 18px rgba(196, 255, 77, 0.28);
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-    }
-
-    .brand-title span {
-      color: var(--accent-lime);
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      font-weight: 500;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
-    }
-
-    .status-dot.frozen {
-      background: var(--accent-coral);
-      box-shadow: 0 0 10px var(--accent-coral);
-    }
-
-    .main-scroll {
-      position: relative;
-      z-index: 5;
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 16px 18px 112px;
-      scroll-behavior: smooth;
-    }
-
-    .main-scroll::-webkit-scrollbar {
-      width: 0;
-      display: none;
-    }
-
-    .tab-view {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      animation: tabIn 0.3s var(--spring) both;
-    }
-
-    @keyframes tabIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* =========================================================================
-       FLOATING LIQUID GLASS PILL BOTTOM NAVIGATION BAR
-       ========================================================================= */
-    .floating-nav-wrap {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      z-index: 25;
-      pointer-events: none;
-    }
-
-    .floating-nav {
-      pointer-events: auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px;
-      border-radius: 34px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(30px) saturate(210%);
-      -webkit-backdrop-filter: blur(30px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow:
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.08),
-        0 18px 42px rgba(0, 0, 0, 0.52);
-    }
-
-    .nav-item {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 8px 4px;
-      border-radius: 26px;
-      color: var(--text-secondary);
+    .section-label {
       font-size: 11px;
       font-weight: 600;
-      transition: color 0.24s var(--spring), background 0.24s var(--spring), box-shadow 0.24s var(--spring), transform 0.2s var(--spring);
-    }
-
-    .nav-item.active {
-      color: #FFFFFF;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(196, 255, 77, 0.16) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        0 4px 16px rgba(196, 255, 77, 0.22);
-    }
-
-    .nav-item.active svg {
-      color: var(--accent-lime);
-      filter: drop-shadow(0 0 8px rgba(196, 255, 77, 0.55));
-    }
-
-    /* =========================================================================
-       SPECIFIC COMPONENT STYLES
-       ========================================================================= */
-    .section-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 750;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
       margin: 0;
     }
 
-    .link-accent {
-      font-size: 12.5px;
+    .page-title {
+      font-size: 22px;
       font-weight: 700;
-      color: var(--accent-lime);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
     }
 
-    /* Hero Pass Tile on Home */
-    .hero-pass-tile {
-      width: 100%;
-      text-align: left;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: linear-gradient(135deg, rgba(196, 255, 77, 0.24) 0%, rgba(56, 189, 248, 0.16) 55%, rgba(255, 255, 255, 0.08) 100%);
-      border: 1px solid rgba(196, 255, 77, 0.38);
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.52),
-        0 14px 32px rgba(0, 0, 0, 0.35);
-      border-radius: 26px;
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      transition: transform 0.22s var(--spring);
+    .text-secondary {
+      color: var(--text-secondary);
     }
 
-    .hero-pass-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-lime);
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    /* Status Dots */
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
       flex-shrink: 0;
     }
+    .dot-active { background-color: var(--status-active); }
+    .dot-frozen { background-color: var(--status-frozen); }
+    .dot-error  { background-color: var(--status-error); }
 
-    /* Capacity Bar */
+    /* Buttons (min 44px touch height where primary/standalone) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      padding: 0 var(--sp-4);
+      border-radius: var(--radius-btn);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--sp-3);
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--ink-inverse);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: var(--border-hairline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--subtle);
+    }
+
+    .btn-danger {
+      background-color: var(--surface);
+      color: var(--status-error);
+      border: var(--border-hairline);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--subtle);
+    }
+
+    .btn-link {
+      min-height: 44px;
+      padding: 0 var(--sp-1);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Hairline List Items */
+    .list-item {
+      padding: var(--sp-4);
+      border-bottom: var(--border-hairline);
+    }
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Progress Bar */
     .progress-track {
       width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      height: 6px;
+      background-color: var(--subtle);
+      border-radius: 3px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      border-radius: 999px;
-      transition: width 0.6s var(--spring);
-      box-shadow: 0 0 14px currentColor;
+      background-color: var(--ink);
+      border-radius: 3px;
     }
 
-    /* Weekly Ring */
-    .ring-circle {
-      transition: stroke-dashoffset 0.65s var(--spring);
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
+    /* Action Card (Quick-access Pass) */
+    .action-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: var(--sp-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      min-height: 68px;
     }
 
-    /* Horizontal Scrollers */
+    .action-card:hover {
+      background-color: var(--subtle);
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-btn);
+      background-color: var(--subtle);
+      border: var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-2);
+    }
+
+    .metric-cell {
+      background-color: var(--subtle);
+      border: var(--border-hairline);
+      border-radius: var(--radius-btn);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Horizontal Scrollers (Dates & Categories) */
     .h-scroll {
       display: flex;
-      gap: 8px;
+      gap: var(--sp-2);
       overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .h-scroll::-webkit-scrollbar {
-      display: none;
+      padding-bottom: var(--sp-1);
     }
 
-    .day-pill {
+    .day-tile {
       flex-shrink: 0;
-      width: 60px;
-      padding: 10px 6px;
-      border-radius: 20px;
+      min-width: 60px;
+      min-height: 56px;
+      padding: var(--sp-2);
+      border-radius: var(--radius-btn);
+      border: var(--border-hairline);
+      background-color: var(--surface);
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      background: var(--glass-bg-subtle);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: var(--glass-border-subtle);
-      color: var(--text-primary);
-      transition: all 0.22s var(--spring);
     }
 
-    .day-pill.active {
-      background: linear-gradient(135deg, #D5FF75 0%, #B8FF3B 100%);
-      color: #050814;
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 8px 20px rgba(184, 255, 59, 0.30);
+    .day-tile.active {
+      background-color: var(--ink);
+      color: var(--ink-inverse);
+      border-color: var(--ink);
     }
 
     .cat-pill {
       flex-shrink: 0;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 650;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 36px;
+      padding: 0 var(--sp-3);
+      border-radius: var(--radius-btn);
+      border: var(--border-hairline);
+      background-color: var(--surface);
       color: var(--text-secondary);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: all 0.2s var(--spring);
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .cat-pill.active {
-      background: rgba(255, 255, 255, 0.92);
-      color: #050814;
-      border-color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22);
+      background-color: var(--ink);
+      color: var(--ink-inverse);
+      border-color: var(--ink);
     }
 
-    /* Refractive Digital Wallet Pass Card */
-    .wallet-card {
-      position: relative;
-      border-radius: 30px;
-      padding: 22px;
-      background: linear-gradient(140deg,
-        rgba(56, 189, 248, 0.22) 0%,
-        rgba(255, 255, 255, 0.14) 36%,
-        rgba(129, 140, 248, 0.18) 72%,
-        rgba(196, 255, 77, 0.16) 100%);
-      backdrop-filter: blur(30px) saturate(210%);
-      -webkit-backdrop-filter: blur(30px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.58),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.12),
-        0 22px 48px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-    }
-
-    .wallet-card.frozen {
-      background: linear-gradient(140deg,
-        rgba(251, 113, 133, 0.22) 0%,
-        rgba(255, 255, 255, 0.10) 45%,
-        rgba(15, 23, 42, 0.45) 100%);
-      border-color: rgba(251, 113, 133, 0.42);
-    }
-
-    .wallet-card::before {
-      content: "";
-      position: absolute;
-      top: -45%;
-      left: -30%;
-      width: 160%;
-      height: 85%;
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, transparent 65%);
-      transform: rotate(-12deg);
-      pointer-events: none;
-    }
-
-    .qr-frame {
-      background: rgba(255, 255, 255, 0.96);
-      padding: 12px;
-      border-radius: 22px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    /* Digital Pass QR Frame (Always crisp black on white for real-world scanning) */
+    .qr-wrapper {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: var(--radius-card);
+      padding: var(--sp-4);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Segmented Glass Control */
-    .segmented-control {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 16px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .seg-btn {
-      padding: 9px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: all 0.22s var(--spring);
-    }
-
-    .seg-btn.active {
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    /* Glass Switch */
-    .glass-switch {
+    /* Custom Cross-Platform Toggle Switch */
+    .toggle-switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 14px;
+      background-color: var(--subtle);
+      border: var(--border-hairline);
       position: relative;
-      width: 52px;
-      height: 30px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      transition: background 0.25s ease, border-color 0.25s ease;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
     }
 
-    .glass-switch.on {
-      background: rgba(251, 113, 133, 0.72);
-      border-color: rgba(255, 255, 255, 0.45);
+    .toggle-switch[aria-checked="true"] {
+      background-color: var(--ink);
+      border-color: var(--ink);
     }
 
-    .glass-switch-knob {
-      position: absolute;
-      top: 3px;
-      left: 3px;
+    .toggle-knob {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-      transition: transform 0.28s var(--spring);
+      background-color: var(--ink);
+      transform: translateX(0);
     }
 
-    .glass-switch.on .glass-switch-knob {
-      transform: translateX(22px);
+    .toggle-switch[aria-checked="true"] .toggle-knob {
+      background-color: var(--ink-inverse);
+      transform: translateX(20px);
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--subtle);
+      border: var(--border-hairline);
+      border-radius: var(--radius-btn);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-tab {
+      min-height: 38px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .seg-tab.active {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: var(--border-hairline);
+    }
+
+    /* Form Inputs */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--sp-1);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--sp-3);
+      background-color: var(--surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-btn);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .text-input:focus {
+      border-color: var(--ink);
     }
 
     /* =========================================================================
-       FLOATING GLASS TOASTS & MODALS
+       CUSTOM TOASTS & MODALS (ZERO NATIVE ALERT/CONFIRM)
        ========================================================================= */
-    .toast-stack {
-      position: absolute;
-      top: 72px;
-      left: 16px;
-      right: 16px;
+    .toast-region {
+      position: fixed;
+      top: calc(var(--header-height) + var(--sp-3));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - var(--sp-8));
+      max-width: 400px;
       z-index: 60;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      gap: var(--sp-2);
       pointer-events: none;
     }
 
-    .glass-toast {
+    .toast {
       pointer-events: auto;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: rgba(15, 23, 42, 0.76);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+      background-color: var(--ink);
+      color: var(--ink-inverse);
+      border-radius: var(--radius-btn);
+      padding: var(--sp-3) var(--sp-4);
+      font-size: 13px;
+      font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 8px;
-      max-width: 340px;
-      opacity: 0;
-      transform: translateY(-10px) scale(0.95);
-      transition: opacity 0.25s ease, transform 0.3s var(--spring);
-    }
-
-    .glass-toast.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+      gap: var(--sp-2);
     }
 
     .modal-backdrop {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(3, 6, 16, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: flex;
-      align-items: flex-end;
+      background-color: rgba(0, 0, 0, 0.52);
+      display: none;
+      align-items: center;
       justify-content: center;
-      padding: 14px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.24s ease;
-    }
-
-    @media (min-width: 520px) {
-      .modal-backdrop {
-        align-items: center;
-      }
+      padding: var(--sp-4);
     }
 
     .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
+      display: flex;
     }
 
-    .modal-sheet {
+    .modal-panel {
       width: 100%;
-      max-width: 392px;
-      max-height: 84%;
+      max-width: 420px;
+      max-height: 85dvh;
       overflow-y: auto;
-      padding: 20px;
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgba(30, 41, 68, 0.78) 0%, rgba(12, 18, 34, 0.88) 100%);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.42), 0 24px 60px rgba(0, 0, 0, 0.65);
-      transform: translateY(20px) scale(0.96);
-      transition: transform 0.3s var(--spring);
+      background-color: var(--surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: var(--sp-5);
     }
-
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0) scale(1);
-    }
-
-    .glass-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .glass-input:focus {
-      border-color: var(--accent-lime);
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Utility Helpers */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 750;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .badge-lime {
-      background: rgba(196, 255, 77, 0.16);
-      color: var(--accent-lime);
-      border: 1px solid rgba(196, 255, 77, 0.32);
-    }
-    .badge-cyan {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-    }
-    .badge-coral {
-      background: rgba(251, 113, 133, 0.18);
-      color: #FDA4AF;
-      border: 1px solid rgba(251, 113, 133, 0.36);
-    }
-    .badge-emerald {
-      background: rgba(52, 211, 153, 0.16);
-      color: var(--accent-emerald);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-    }
-    .badge-amber {
-      background: rgba(251, 191, 36, 0.16);
-      color: var(--accent-amber);
-      border: 1px solid rgba(251, 191, 36, 0.34);
-    }
-
-    .muted { color: var(--text-secondary); }
-    .subtle-text { color: var(--text-muted); }
-    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
 </head>
 <body>
 
-  <!-- Mobile App Viewport Frame -->
-  <div id="app-shell" class="app-shell">
-
-    <!-- Ambient Drifting Aurora Orbs behind Glass -->
-    <div class="aurora-layer" aria-hidden="true">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="orb orb-4"></div>
-    </div>
-
-    <!-- Frosted Top Header -->
-    <header class="app-header">
-      <div class="brand-wrap">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">Apex<span>Fit</span></div>
-          <div id="header-club" class="brand-sub">Downtown Performance Club</div>
-        </div>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <div class="wordmark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <span>ApexFit</span>
       </div>
 
-      <button id="header-pass-btn" type="button" class="glass-pill" aria-label="Open Digital Pass">
-        <span id="header-dot" class="status-dot"></span>
-        <span id="header-tier">Pro</span>
-      </button>
+      <div class="top-bar-actions">
+        <button id="top-status-btn" type="button" class="status-pill" aria-label="View Digital Pass">
+          <span id="top-status-dot" class="dot dot-active"></span>
+          <span id="top-status-text">Pro</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="theme-btn" aria-label="Toggle Light or Dark Theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main id="main-content" class="main-scroll"></main>
+    <!-- Main Content -->
+    <main id="main-content" class="main-content"></main>
 
-    <!-- Floating Glass Toast Stack -->
-    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
-
-    <!-- Floating Liquid Glass Pill Bottom Navigation -->
-    <div class="floating-nav-wrap">
-      <nav class="floating-nav" aria-label="Primary Navigation">
-        <button class="nav-item" data-tab="home" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Persistent Bottom Navigation -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="Primary Navigation">
+        <button class="nav-tab" data-tab="home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
           </svg>
           <span>Home</span>
         </button>
 
-        <button class="nav-item" data-tab="classes" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="3"/>
+        <button class="nav-tab" data-tab="classes" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
             <line x1="16" y1="2" x2="16" y2="6"/>
             <line x1="8" y1="2" x2="8" y2="6"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
@@ -906,18 +748,18 @@
           <span>Classes</span>
         </button>
 
-        <button class="nav-item" data-tab="pass" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.2"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.2"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+        <button class="nav-tab" data-tab="pass" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
             <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/>
           </svg>
           <span>Pass</span>
         </button>
 
-        <button class="nav-item" data-tab="profile" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="nav-tab" data-tab="profile" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
           </svg>
@@ -926,11 +768,13 @@
       </nav>
     </div>
 
-    <!-- Reusable Frosted Glass Modal -->
-    <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div id="modal-sheet" class="modal-sheet"></div>
-    </div>
+    <!-- Custom Toast Region -->
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
+    <!-- Custom Modal Container -->
+    <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div id="modal-panel" class="modal-panel"></div>
+    </div>
   </div>
 
   <script>
@@ -938,46 +782,29 @@
       'use strict';
 
       // =======================================================================
-      // CONFIGURATION & PLANS
+      // CONSTANTS & PLANS
       // =======================================================================
-      const STORAGE_KEY = 'apexfit_liquid_glass_v1';
+      const STORAGE_KEY = 'apexfit_minimal_v1';
+      const THEME_KEY = 'apexfit_minimal_theme_v1';
 
       const PLANS = {
         basic: {
           id: 'basic',
           name: 'Basic',
           price: 29,
-          tagline: 'Essential floor & cardio access',
-          perks: [
-            'Full gym floor & cardio access',
-            'Digital Liquid Pass check-in',
-            '2 group classes per month',
-            'Locker room & rainfall showers'
-          ]
+          summary: 'Gym floor & cardio access, 2 classes/month'
         },
         pro: {
           id: 'pro',
           name: 'Pro',
           price: 49,
-          tagline: 'Unlimited classes & recovery',
-          perks: [
-            'Unlimited HIIT, Yoga, Strength & Spin',
-            '24/7 multi-club biometric access',
-            'Infrared sauna & cold plunge suite',
-            '1 complimentary guest pass / month'
-          ]
+          summary: 'Unlimited classes, 24/7 access, sauna & recovery'
         },
         elite: {
           id: 'elite',
           name: 'Elite',
           price: 79,
-          tagline: 'All-access + personal training',
-          perks: [
-            'Everything included in Pro',
-            '2 monthly 1-on-1 PT sessions',
-            'InBody 3D composition scans',
-            'Unlimited guest passes & laundry'
-          ]
+          summary: 'All Pro benefits + 2 PT sessions/month & guest passes'
         }
       };
 
@@ -986,8 +813,8 @@
       // =======================================================================
       // UTILITIES
       // =======================================================================
-      function esc(str) {
-        return String(str ?? '')
+      function esc(val) {
+        return String(val ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -995,61 +822,66 @@
           .replace(/'/g, '&#39;');
       }
 
-      function getUpcomingDays(count = 7) {
-        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const now = new Date();
-        const result = [];
-        for (let i = 0; i < count; i++) {
-          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          result.push({
-            iso,
-            dayName: i === 0 ? 'Today' : dayNames[d.getDay()],
-            dayNum: d.getDate(),
-            label: `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`
-          });
-        }
-        return result;
-      }
-
       function getInitials(name) {
         const parts = String(name || 'AF').trim().split(/\s+/);
         return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'AF';
       }
 
-      function formatTimestamp(dateVal) {
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const d = new Date(dateVal);
-        const h = d.getHours();
-        const m = String(d.getMinutes()).padStart(2, '0');
-        const ampm = h >= 12 ? 'PM' : 'AM';
-        const hour12 = h % 12 || 12;
-        return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} • ${hour12}:${m} ${ampm}`;
+      function getTodayFormatted() {
+        return new Date().toLocaleDateString(undefined, {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric'
+        });
       }
 
-      function generateClassesForDays(days) {
+      function formatTimestamp(dateVal) {
+        const d = new Date(dateVal);
+        const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const timePart = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        return `${datePart} • ${timePart}`;
+      }
+
+      function getUpcomingDays(count = 7) {
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const now = new Date();
+        const days = [];
+        for (let i = 0; i < count; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          days.push({
+            iso,
+            shortDay: i === 0 ? 'Today' : dayNames[d.getDay()],
+            dayNum: d.getDate(),
+            label: `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`
+          });
+        }
+        return days;
+      }
+
+      function buildClasses(days) {
         const templates = [
-          { title: 'Metcon HIIT Burn', trainer: 'Coach Marcus V.', category: 'HIIT', time: '07:00 AM', duration: '45 min', studio: 'Studio A', capacity: 16, taken: 12 },
-          { title: 'Power & Hypertrophy', trainer: 'Elena Rostova', category: 'Strength', time: '09:30 AM', duration: '60 min', studio: 'Iron Lab', capacity: 14, taken: 9 },
-          { title: 'Vinyasa Flow & Mobility', trainer: 'Maya Lin', category: 'Yoga', time: '12:15 PM', duration: '50 min', studio: 'Sky Loft', capacity: 18, taken: 11 },
-          { title: 'Apex Rhythm Spin', trainer: 'Devon Brooks', category: 'Spin', time: '05:30 PM', duration: '45 min', studio: 'Cycle Vault', capacity: 20, taken: 20 },
-          { title: 'Athletic Conditioning', trainer: 'Coach Marcus V.', category: 'HIIT', time: '06:45 PM', duration: '45 min', studio: 'Turf Zone', capacity: 16, taken: 14 },
-          { title: 'Kettlebell Foundations', trainer: 'Elena Rostova', category: 'Strength', time: '08:15 AM', duration: '50 min', studio: 'Iron Lab', capacity: 12, taken: 7 },
-          { title: 'Evening Restore Yoga', trainer: 'Maya Lin', category: 'Yoga', time: '07:30 PM', duration: '45 min', studio: 'Sky Loft', capacity: 15, taken: 6 }
+          { title: 'Metcon HIIT', instructor: 'Marcus Vance', category: 'HIIT', time: '07:00', duration: '45 min', studio: 'Studio A', capacity: 16, taken: 12 },
+          { title: 'Strength & Hypertrophy', instructor: 'Elena Rostova', category: 'Strength', time: '09:30', duration: '60 min', studio: 'Iron Room', capacity: 14, taken: 9 },
+          { title: 'Vinyasa Flow', instructor: 'Maya Lin', category: 'Yoga', time: '12:15', duration: '50 min', studio: 'Studio B', capacity: 18, taken: 11 },
+          { title: 'Rhythm Spin', instructor: 'Devon Brooks', category: 'Spin', time: '17:30', duration: '45 min', studio: 'Cycle Lab', capacity: 20, taken: 20 },
+          { title: 'Athletic Conditioning', instructor: 'Marcus Vance', category: 'HIIT', time: '18:45', duration: '45 min', studio: 'Turf Zone', capacity: 16, taken: 14 },
+          { title: 'Kettlebell Technique', instructor: 'Elena Rostova', category: 'Strength', time: '08:15', duration: '50 min', studio: 'Iron Room', capacity: 12, taken: 7 },
+          { title: 'Evening Mobility', instructor: 'Maya Lin', category: 'Yoga', time: '19:30', duration: '45 min', studio: 'Studio B', capacity: 15, taken: 6 }
         ];
 
-        const out = [];
+        const list = [];
         days.forEach((day, dIdx) => {
-          const perDay = dIdx % 2 === 0 ? 5 : 4;
-          for (let i = 0; i < perDay; i++) {
+          const count = dIdx % 2 === 0 ? 5 : 4;
+          for (let i = 0; i < count; i++) {
             const tpl = templates[(dIdx + i) % templates.length];
-            out.push({
+            list.push({
               id: `cls-${day.iso}-${i}`,
               dayIso: day.iso,
               dayLabel: day.label,
               title: tpl.title,
-              trainer: tpl.trainer,
+              instructor: tpl.instructor,
               category: tpl.category,
               time: tpl.time,
               duration: tpl.duration,
@@ -1059,17 +891,17 @@
             });
           }
         });
-        return out;
+        return list;
       }
 
       function createDefaultState() {
         const days = getUpcomingDays(7);
-        const classes = generateClassesForDays(days);
+        const classes = buildClasses(days);
         const bookedClassIds = [];
-        const firstOpen = classes.find(c => c.taken < c.capacity);
-        if (firstOpen) {
-          firstOpen.taken += 1;
-          bookedClassIds.push(firstOpen.id);
+        const firstAvailable = classes.find(c => c.taken < c.capacity);
+        if (firstAvailable) {
+          firstAvailable.taken += 1;
+          bookedClassIds.push(firstAvailable.id);
         }
 
         const now = Date.now();
@@ -1077,37 +909,35 @@
           member: {
             name: 'Alex Mercer',
             email: 'alex.mercer@apexfit.io',
-            homeClub: 'Downtown Performance Club',
+            homeClub: 'Downtown Club',
             memberId: 'APX-8492-01',
             planId: 'pro',
-            frozen: false,
-            validUntil: 'Dec 31, 2026',
-            nextBilling: 'Jan 1, 2027'
+            frozen: false
           },
           stats: {
             monthlyCheckIns: 11,
             streak: 4,
             weeklyVisits: 3,
             weeklyGoal: 4,
-            clubMembersNow: 46,
+            clubMembersNow: 44,
             clubMaxCapacity: 120
           },
           bookedClassIds,
           classes,
           checkInHistory: [
-            { id: 'chk-1', club: 'Downtown Performance Club', timestamp: formatTimestamp(now - 86400000), method: 'Liquid QR Pass' },
-            { id: 'chk-2', club: 'Downtown Performance Club', timestamp: formatTimestamp(now - 86400000 * 3), method: 'Liquid QR Pass' }
+            { id: 'chk-1', club: 'Downtown Club', timestamp: formatTimestamp(now - 86400000), method: 'QR Pass' },
+            { id: 'chk-2', club: 'Downtown Club', timestamp: formatTimestamp(now - 86400000 * 3), method: 'QR Pass' }
           ],
           billingHistory: [
-            { id: 'INV-2026-1201', date: 'Dec 1, 2026', planName: 'Pro Membership', amount: 49, status: 'Paid', method: 'Apple Pay •••• 4242' },
-            { id: 'INV-2026-1101', date: 'Nov 1, 2026', planName: 'Pro Membership', amount: 49, status: 'Paid', method: 'Apple Pay •••• 4242' },
-            { id: 'INV-2026-1001', date: 'Oct 1, 2026', planName: 'Basic Membership', amount: 29, status: 'Paid', method: 'Apple Pay •••• 4242' }
+            { id: 'INV-2026-1201', date: 'Dec 1, 2026', planName: 'Pro Plan', amount: 49, status: 'Paid', method: 'Card •••• 4242' },
+            { id: 'INV-2026-1101', date: 'Nov 1, 2026', planName: 'Pro Plan', amount: 49, status: 'Paid', method: 'Card •••• 4242' },
+            { id: 'INV-2026-1001', date: 'Oct 1, 2026', planName: 'Basic Plan', amount: 29, status: 'Paid', method: 'Card •••• 4242' }
           ]
         };
       }
 
       // =======================================================================
-      // STATE & DEFENSIVE LOCALSTORAGE
+      // STATE & PERSISTENCE
       // =======================================================================
       let state = loadState();
       const ui = {
@@ -1128,7 +958,7 @@
           }
           const todayIso = getUpcomingDays(1)[0].iso;
           if (!parsed.classes.some(c => c.dayIso === todayIso)) {
-            parsed.classes = generateClassesForDays(getUpcomingDays(7));
+            parsed.classes = buildClasses(getUpcomingDays(7));
             parsed.bookedClassIds = [];
           }
           return parsed;
@@ -1141,14 +971,45 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_) {
-          // Ignore storage quota / private mode errors gracefully
+          // Safe fallback if storage is unavailable
         }
       }
 
       // =======================================================================
-      // PURE-JS DETERMINISTIC SVG QR CODE
+      // THEME MANAGEMENT (LIGHT DEFAULT + MONOCHROME DARK TOGGLE)
       // =======================================================================
-      function buildQrSvg(seed) {
+      function applyTheme(theme) {
+        const t = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        try {
+          localStorage.setItem(THEME_KEY, t);
+        } catch (_) {}
+
+        const icon = document.getElementById('theme-icon');
+        if (icon) {
+          icon.innerHTML = t === 'dark'
+            ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      function initTheme() {
+        let saved = 'light';
+        try {
+          saved = localStorage.getItem(THEME_KEY) || 'light';
+        } catch (_) {}
+        applyTheme(saved);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      }
+
+      // =======================================================================
+      // PURE-JS DETERMINISTIC SVG QR CODE GENERATOR
+      // =======================================================================
+      function generateQrSvg(seed) {
         const size = 21;
         const grid = Array.from({ length: size }, () => Array(size).fill(false));
 
@@ -1161,6 +1022,7 @@
             }
           }
         }
+
         placeFinder(0, 0);
         placeFinder(0, size - 7);
         placeFinder(size - 7, 0);
@@ -1196,45 +1058,41 @@
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
             if (grid[r][c]) {
-              rects += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" rx="0.22" fill="#050814"/>`;
+              rects += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" fill="#111111"/>`;
             }
           }
         }
 
-        return `<svg viewBox="0 0 ${size + 2} ${size + 2}" width="164" height="164" role="img" aria-label="Digital Member QR Code">${rects}</svg>`;
+        return `<svg viewBox="0 0 ${size + 2} ${size + 2}" width="168" height="168" role="img" aria-label="Member QR Code">${rects}</svg>`;
       }
 
       // =======================================================================
-      // TOASTS & MODALS
+      // CUSTOM TOASTS & MODALS
       // =======================================================================
-      function showToast(message, tone = 'success') {
-        const stack = document.getElementById('toast-stack');
-        if (!stack) return;
+      function showToast(message, tone = 'default') {
+        const region = document.getElementById('toast-region');
+        if (!region) return;
 
-        const dotColor = {
-          success: '#C4FF4D',
-          info: '#38BDF8',
-          warning: '#FBBF24',
-          error: '#FB7185'
-        }[tone] || '#38BDF8';
+        const dotClass = tone === 'active' ? 'dot-active'
+          : tone === 'frozen' ? 'dot-frozen'
+          : tone === 'error' ? 'dot-error'
+          : '';
 
         const el = document.createElement('div');
-        el.className = 'glass-toast';
-        el.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${dotColor};box-shadow:0 0 10px ${dotColor};flex-shrink:0;"></span><span>${esc(message)}</span>`;
-        stack.appendChild(el);
+        el.className = 'toast';
+        el.innerHTML = `${dotClass ? `<span class="dot ${dotClass}"></span>` : ''}<span>${esc(message)}</span>`;
+        region.appendChild(el);
 
-        requestAnimationFrame(() => el.classList.add('show'));
         setTimeout(() => {
-          el.classList.remove('show');
-          setTimeout(() => el.remove(), 300);
-        }, 2800);
+          el.remove();
+        }, 2600);
       }
 
       function openModal(html) {
         const backdrop = document.getElementById('modal-backdrop');
-        const sheet = document.getElementById('modal-sheet');
-        if (!backdrop || !sheet) return;
-        sheet.innerHTML = html;
+        const panel = document.getElementById('modal-panel');
+        if (!backdrop || !panel) return;
+        panel.innerHTML = html;
         backdrop.classList.add('open');
       }
 
@@ -1244,7 +1102,7 @@
       }
 
       // =======================================================================
-      // ACTIONS
+      // BUSINESS ACTIONS
       // =======================================================================
       function switchTab(tab) {
         ui.activeTab = tab;
@@ -1253,8 +1111,7 @@
           ui.clockTimer = null;
         }
         render();
-        const main = document.getElementById('main-content');
-        if (main) main.scrollTop = 0;
+        window.scrollTo(0, 0);
       }
 
       function toggleBookClass(classId) {
@@ -1267,17 +1124,17 @@
           cls.taken = Math.max(0, cls.taken - 1);
           saveState();
           render();
-          showToast(`Canceled "${cls.title}"`, 'info');
+          showToast(`Canceled ${cls.title}.`);
           return;
         }
 
         if (state.member.frozen) {
-          showToast('Unfreeze your membership to book classes.', 'warning');
+          showToast('Booking blocked: Membership is frozen.', 'frozen');
           return;
         }
 
         if (cls.taken >= cls.capacity) {
-          showToast('This class is currently full.', 'error');
+          showToast('This class is full.', 'error');
           return;
         }
 
@@ -1285,12 +1142,12 @@
         cls.taken += 1;
         saveState();
         render();
-        showToast(`Booked ${cls.title}!`, 'success');
+        showToast(`Booked ${cls.title}.`, 'active');
       }
 
       function simulateCheckIn() {
         if (state.member.frozen) {
-          showToast('Check-in blocked: Membership is frozen.', 'error');
+          showToast('Check-in blocked: Membership is frozen.', 'frozen');
           return;
         }
 
@@ -1303,12 +1160,12 @@
           id: `chk-${Date.now()}`,
           club: state.member.homeClub,
           timestamp: formatTimestamp(new Date()),
-          method: 'Liquid QR Pass'
+          method: 'QR Pass'
         });
 
         saveState();
         render();
-        showToast('Checked in! Crush your workout.', 'success');
+        showToast('Checked in successfully.', 'active');
       }
 
       function toggleFreeze() {
@@ -1316,173 +1173,166 @@
         saveState();
         render();
         showToast(
-          state.member.frozen ? 'Membership frozen. Access paused.' : 'Membership reactivated!',
-          state.member.frozen ? 'warning' : 'success'
+          state.member.frozen ? 'Membership frozen.' : 'Membership active.',
+          state.member.frozen ? 'frozen' : 'active'
         );
       }
 
-      function switchPlan(planId) {
+      function selectPlan(planId) {
         const plan = PLANS[planId];
-        if (!plan || state.member.planId === planId) {
-          closeModal();
-          return;
-        }
+        if (!plan || state.member.planId === planId) return;
+
         state.member.planId = planId;
         state.billingHistory.unshift({
           id: `INV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
-          date: formatTimestamp(new Date()).split('•')[0].trim(),
-          planName: `${plan.name} Membership (Upgrade)`,
+          date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+          planName: `${plan.name} Plan`,
           amount: plan.price,
           status: 'Paid',
-          method: 'Apple Pay •••• 4242'
+          method: 'Card •••• 4242'
         });
+
         saveState();
-        closeModal();
         render();
-        showToast(`Switched to ${plan.name} ($${plan.price}/mo)`, 'success');
+        showToast(`Switched to ${plan.name} ($${plan.price}/mo).`, 'active');
       }
 
       // =======================================================================
-      // TAB RENDERERS
+      // RENDERERS
       // =======================================================================
       function renderChrome() {
         const plan = PLANS[state.member.planId] || PLANS.pro;
-        const clubEl = document.getElementById('header-club');
-        const tierEl = document.getElementById('header-tier');
-        const dotEl = document.getElementById('header-dot');
+        const dot = document.getElementById('top-status-dot');
+        const text = document.getElementById('top-status-text');
 
-        if (clubEl) clubEl.textContent = state.member.homeClub;
-        if (tierEl) tierEl.textContent = state.member.frozen ? 'Frozen' : plan.name;
-        if (dotEl) dotEl.className = `status-dot${state.member.frozen ? ' frozen' : ''}`;
+        if (dot) dot.className = `dot ${state.member.frozen ? 'dot-frozen' : 'dot-active'}`;
+        if (text) text.textContent = state.member.frozen ? 'Frozen' : plan.name;
 
-        document.querySelectorAll('.nav-item').forEach(btn => {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === ui.activeTab);
         });
       }
 
       function renderHome() {
-        const plan = PLANS[state.member.planId] || PLANS.pro;
         const pct = Math.min(100, Math.round((state.stats.clubMembersNow / state.stats.clubMaxCapacity) * 100));
-        const crowdLabel = pct < 45 ? 'Chill' : pct < 75 ? 'Moderate' : 'Busy';
-        const crowdBadge = pct < 45 ? 'badge-emerald' : pct < 75 ? 'badge-amber' : 'badge-coral';
-        const barColor = pct < 45 ? '#34D399' : pct < 75 ? '#FBBF24' : '#FB7185';
+        const crowdLabel = pct < 45 ? 'Quiet' : pct < 75 ? 'Moderate' : 'Busy';
+        const crowdDot = pct < 45 ? 'dot-active' : pct < 75 ? 'dot-frozen' : 'dot-error';
 
-        const radius = 28;
-        const circumference = 2 * Math.PI * radius;
+        const r = 20;
+        const circ = 2 * Math.PI * r;
         const ratio = Math.min(1, state.stats.weeklyVisits / Math.max(1, state.stats.weeklyGoal));
-        const offset = circumference * (1 - ratio);
+        const offset = circ * (1 - ratio);
 
         const booked = state.classes.filter(c => state.bookedClassIds.includes(c.id));
         const bookedHtml = booked.length
-          ? booked.map(c => `
-              <div class="glass-panel" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                <div style="min-width:0;">
-                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
-                    <span class="badge badge-lime">${esc(c.category)}</span>
-                    <span class="muted" style="font-size:11.5px;">${esc(c.dayLabel)}</span>
+          ? `<div class="card-flush">
+              ${booked.map(c => `
+                <div class="list-item row-between">
+                  <div style="min-width:0;">
+                    <div style="font-weight:600;" class="truncate">${esc(c.title)}</div>
+                    <div class="text-secondary tabular" style="font-size:12px;margin-top:2px;">
+                      ${esc(c.dayLabel)} • ${esc(c.time)} • ${esc(c.studio)}
+                    </div>
                   </div>
-                  <div class="truncate" style="font-size:14.5px;font-weight:750;">${esc(c.title)}</div>
-                  <div class="muted" style="font-size:12px;margin-top:2px;">${esc(c.time)} • ${esc(c.studio)}</div>
+                  <button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn btn-sm btn-danger">Cancel</button>
                 </div>
-                <button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-danger">Cancel</button>
-              </div>
-            `).join('')
-          : `
-              <div class="glass-panel" style="padding:22px;text-align:center;">
-                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">No upcoming classes yet</div>
-                <div class="muted" style="font-size:12.5px;margin-bottom:14px;">Reserve your spot in HIIT, Strength, Yoga, or Spin.</div>
-                <button data-action="go-classes" type="button" class="btn-glass-primary" style="padding:10px 18px;font-size:13px;">Browse Schedule</button>
-              </div>
-            `;
+              `).join('')}
+            </div>`
+          : `<div class="card" style="text-align:center;padding:24px 16px;">
+              <div style="font-weight:600;margin-bottom:4px;">No upcoming classes</div>
+              <div class="text-muted" style="font-size:13px;margin-bottom:16px;">Reserve a spot from the 7-day schedule.</div>
+              <button data-action="go-classes" type="button" class="btn btn-primary">Browse Classes</button>
+            </div>`;
 
         return `
-          <div class="tab-view">
-            <!-- Greeting Row -->
-            <div class="section-row" style="align-items:flex-start;">
+          <div class="stack-lg">
+            <!-- Greeting -->
+            <div class="row-between" style="align-items:flex-start;">
               <div>
-                <div class="muted" style="font-size:12.5px;font-weight:500;">Good to see you,</div>
-                <h1 style="margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.025em;">${esc(state.member.name.split(' ')[0])}</h1>
+                <div class="text-muted" style="font-size:12px;">${esc(getTodayFormatted())}</div>
+                <h1 class="page-title" style="margin-top:2px;">Hello, ${esc(state.member.name.split(' ')[0])}</h1>
               </div>
-              <span class="badge ${state.member.frozen ? 'badge-coral' : 'badge-lime'}" style="padding:6px 12px;font-size:11px;">
-                ${state.member.frozen ? 'Paused' : `${esc(plan.name)} Tier`}
+              <span class="status-pill">
+                <span class="dot ${state.member.frozen ? 'dot-frozen' : 'dot-active'}"></span>
+                <span>${state.member.frozen ? 'Frozen' : 'Active'}</span>
               </span>
             </div>
 
-            <!-- Live Club Capacity Glass Card -->
-            <div class="glass-panel" style="padding:16px 18px;">
-              <div class="section-row" style="margin-bottom:10px;">
-                <div>
-                  <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Live Club Capacity</div>
-                  <div style="font-size:15px;font-weight:750;margin-top:2px;">${state.stats.clubMembersNow} <span class="muted" style="font-size:12.5px;font-weight:500;">/ ${state.stats.clubMaxCapacity} members inside</span></div>
-                </div>
-                <span class="badge ${crowdBadge}">${crowdLabel} • ${pct}%</span>
+            <!-- Live Club Capacity -->
+            <section class="card stack-sm">
+              <div class="row-between">
+                <span class="section-label">Live Club Capacity</span>
+                <span class="row-start" style="gap:6px;font-size:12px;font-weight:600;">
+                  <span class="dot ${crowdDot}"></span>
+                  <span>${crowdLabel}</span>
+                </span>
+              </div>
+              <div class="row-between tabular">
+                <span style="font-size:15px;font-weight:600;">${state.stats.clubMembersNow} / ${state.stats.clubMaxCapacity} members</span>
+                <span class="text-secondary" style="font-size:13px;font-weight:600;">${pct}%</span>
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width:${pct}%;background:${barColor};color:${barColor};"></div>
+                <div class="progress-fill" style="width:${pct}%;"></div>
               </div>
-            </div>
+            </section>
 
-            <!-- Quick-Action Digital Pass Hero Tile -->
-            <button data-action="go-pass" type="button" class="hero-pass-tile">
-              <div style="display:flex;align-items:center;gap:14px;">
-                <div class="hero-pass-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="7" rx="1.2"/>
-                    <rect x="14" y="3" width="7" height="7" rx="1.2"/>
-                    <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+            <!-- Quick-Access Check-In Pass -->
+            <button data-action="go-pass" type="button" class="action-card">
+              <div class="row-start">
+                <div class="icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
                     <path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>
                   </svg>
                 </div>
                 <div>
-                  <div style="font-size:16px;font-weight:800;letter-spacing:-0.01em;">Open Liquid Pass</div>
-                  <div class="muted" style="font-size:12.5px;margin-top:2px;">Tap to scan QR at club entrance</div>
+                  <div style="font-weight:600;font-size:14px;">Check-In Pass</div>
+                  <div class="text-secondary" style="font-size:12px;">Open QR code for club entry</div>
                 </div>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-lime);flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18l6-6-6-6"/>
               </svg>
             </button>
 
-            <!-- Monthly Activity & Weekly Goal Grid -->
-            <div class="glass-panel" style="padding:16px 18px;">
-              <div class="section-row" style="margin-bottom:14px;">
-                <h2 class="section-title">Monthly Activity</h2>
-                <span class="muted" style="font-size:12px;">Goal: ${state.stats.weeklyVisits}/${state.stats.weeklyGoal} this week</span>
+            <!-- Monthly Activity -->
+            <section class="card stack-md">
+              <div class="row-between">
+                <span class="section-label">Monthly Activity</span>
+                <span class="text-muted tabular" style="font-size:12px;">Weekly goal: ${state.stats.weeklyVisits}/${state.stats.weeklyGoal}</span>
               </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;">
-                  <div class="glass-subtle" style="padding:12px;">
-                    <div class="muted" style="font-size:11px;font-weight:600;">Check-Ins</div>
-                    <div style="font-size:24px;font-weight:800;margin-top:2px;">${state.stats.monthlyCheckIns}</div>
-                    <div style="font-size:10.5px;color:var(--accent-emerald);font-weight:650;">This month</div>
-                  </div>
-                  <div class="glass-subtle" style="padding:12px;">
-                    <div class="muted" style="font-size:11px;font-weight:600;">Active Streak</div>
-                    <div style="font-size:24px;font-weight:800;color:var(--accent-lime);margin-top:2px;">${state.stats.streak}<span style="font-size:13px;color:#FFF;margin-left:3px;">d</span></div>
-                    <div class="muted" style="font-size:10.5px;font-weight:600;">On fire</div>
+              <div class="metrics-grid">
+                <div class="metric-cell">
+                  <span class="text-muted" style="font-size:11px;">Check-Ins</span>
+                  <span class="tabular" style="font-size:22px;font-weight:700;margin-top:4px;">${state.stats.monthlyCheckIns}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="text-muted" style="font-size:11px;">Streak</span>
+                  <span class="tabular" style="font-size:22px;font-weight:700;margin-top:4px;">${state.stats.streak}d</span>
+                </div>
+                <div class="metric-cell" style="align-items:center;justify-content:center;">
+                  <div style="position:relative;width:48px;height:48px;display:flex;align-items:center;justify-content:center;">
+                    <svg width="48" height="48" viewBox="0 0 48 48" style="transform:rotate(-90deg);">
+                      <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--border)" stroke-width="4"/>
+                      <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"
+                        stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+                    </svg>
+                    <span class="tabular" style="position:absolute;font-size:11px;font-weight:700;">${Math.round(ratio * 100)}%</span>
                   </div>
                 </div>
-
-                <!-- Circular Weekly Progress Ring -->
-                <div style="position:relative;width:70px;height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
-                  <svg width="70" height="70" viewBox="0 0 70 70">
-                    <circle cx="35" cy="35" r="${radius}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
-                    <circle class="ring-circle" cx="35" cy="35" r="${radius}" fill="none" stroke="#C4FF4D" stroke-width="6" stroke-linecap="round"
-                      stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" style="filter:drop-shadow(0 0 6px rgba(196,255,77,0.55));"/>
-                  </svg>
-                  <span style="position:absolute;font-size:13px;font-weight:800;">${Math.round(ratio * 100)}%</span>
-                </div>
               </div>
-            </div>
+            </section>
 
-            <!-- Upcoming Classes -->
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div class="section-row">
-                <h2 class="section-title">Upcoming Classes</h2>
-                <button data-action="go-classes" type="button" class="link-accent">See All</button>
+            <!-- Upcoming Booked Classes -->
+            <section class="stack-sm">
+              <div class="row-between">
+                <span class="section-label">Upcoming Booked Classes</span>
+                <button data-action="go-classes" type="button" class="btn-link">View All</button>
               </div>
               ${bookedHtml}
-            </div>
+            </section>
           </div>
         `;
       }
@@ -1492,13 +1342,14 @@
         if (!days.some(d => d.iso === ui.selectedDayIso)) ui.selectedDayIso = days[0].iso;
 
         const filtered = state.classes.filter(c =>
-          c.dayIso === ui.selectedDayIso && (ui.selectedCategory === 'All' || c.category === ui.selectedCategory)
+          c.dayIso === ui.selectedDayIso &&
+          (ui.selectedCategory === 'All' || c.category === ui.selectedCategory)
         );
 
-        const dayPills = days.map(d => `
-          <button data-action="select-day" data-day="${d.iso}" type="button" class="day-pill ${d.iso === ui.selectedDayIso ? 'active' : ''}">
-            <span style="font-size:11px;font-weight:650;opacity:0.8;">${d.dayName}</span>
-            <span style="font-size:16px;font-weight:800;">${d.dayNum}</span>
+        const dayTiles = days.map(d => `
+          <button data-action="select-day" data-day="${d.iso}" type="button" class="day-tile ${d.iso === ui.selectedDayIso ? 'active' : ''}">
+            <span style="font-size:11px;font-weight:500;">${d.shortDay}</span>
+            <span class="tabular" style="font-size:15px;font-weight:700;">${d.dayNum}</span>
           </button>
         `).join('');
 
@@ -1509,64 +1360,62 @@
         `).join('');
 
         const listHtml = filtered.length
-          ? filtered.map(c => {
-              const isBooked = state.bookedClassIds.includes(c.id);
-              const left = Math.max(0, c.capacity - c.taken);
-              const isFull = left === 0 && !isBooked;
-              const spotColor = isFull ? '#FB7185' : left <= 3 ? '#FBBF24' : '#34D399';
+          ? `<div class="card-flush">
+              ${filtered.map(c => {
+                const isBooked = state.bookedClassIds.includes(c.id);
+                const spotsLeft = Math.max(0, c.capacity - c.taken);
+                const isFull = spotsLeft === 0 && !isBooked;
+                const spotDot = isFull ? 'dot-error' : spotsLeft <= 3 ? 'dot-frozen' : 'dot-active';
 
-              let actionBtn = '';
-              if (isBooked) {
-                actionBtn = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-danger">Cancel</button>`;
-              } else if (isFull) {
-                actionBtn = `<button disabled type="button" class="btn-glass-secondary" style="padding:9px 14px;">Full</button>`;
-              } else {
-                actionBtn = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn-glass-primary" style="padding:9px 16px;font-size:12.5px;border-radius:14px;">Book Spot</button>`;
-              }
+                let btnHtml = '';
+                if (isBooked) {
+                  btnHtml = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn btn-sm btn-secondary">Booked</button>`;
+                } else if (isFull) {
+                  btnHtml = `<button type="button" disabled class="btn btn-sm btn-secondary">Full</button>`;
+                } else {
+                  btnHtml = `<button data-action="toggle-book" data-id="${esc(c.id)}" type="button" class="btn btn-sm btn-primary">Book</button>`;
+                }
 
-              return `
-                <div class="glass-panel" style="padding:16px;${isBooked ? 'border-color:rgba(196,255,77,0.45);' : ''}">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-                    <div>
-                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-                        <span class="badge badge-cyan">${esc(c.category)}</span>
-                        <span class="muted" style="font-size:11px;">${esc(c.studio)}</span>
-                        ${isBooked ? '<span class="badge badge-lime">Booked</span>' : ''}
+                return `
+                  <div class="list-item row-between" style="align-items:flex-start;">
+                    <div style="min-width:0;flex:1;">
+                      <div class="row-start tabular" style="gap:8px;font-size:12px;color:var(--text-secondary);">
+                        <span style="font-weight:700;color:var(--ink);">${esc(c.time)}</span>
+                        <span>•</span>
+                        <span>${esc(c.duration)}</span>
+                        <span>•</span>
+                        <span>${esc(c.category)}</span>
                       </div>
-                      <div style="font-size:15.5px;font-weight:750;">${esc(c.title)}</div>
-                      <div class="muted" style="font-size:12px;margin-top:2px;">with ${esc(c.trainer)}</div>
+                      <div style="font-size:15px;font-weight:600;margin-top:4px;">${esc(c.title)}</div>
+                      <div class="text-secondary" style="font-size:12px;margin-top:2px;">
+                        ${esc(c.instructor)} • ${esc(c.studio)}
+                      </div>
+                      <div class="row-start tabular" style="gap:6px;margin-top:8px;font-size:12px;color:var(--text-muted);">
+                        <span class="dot ${spotDot}"></span>
+                        <span>${isFull ? '0 spots left' : `${spotsLeft} of ${c.capacity} spots left`}</span>
+                      </div>
                     </div>
-                    <div style="text-align:right;flex-shrink:0;">
-                      <div style="font-size:14px;font-weight:800;">${esc(c.time)}</div>
-                      <div class="muted" style="font-size:11px;margin-top:2px;">${esc(c.duration)}</div>
+                    <div style="flex-shrink:0;padding-top:2px;">
+                      ${btnHtml}
                     </div>
                   </div>
-                  <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;">
-                    <div style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:${spotColor};">
-                      <span style="width:7px;height:7px;border-radius:50%;background:${spotColor};box-shadow:0 0 8px ${spotColor};"></span>
-                      <span>${isFull ? '0 spots left' : `${left} of ${c.capacity} spots left`}</span>
-                    </div>
-                    ${actionBtn}
-                  </div>
-                </div>
-              `;
-            }).join('')
-          : `
-              <div class="glass-panel" style="padding:28px;text-align:center;">
-                <div style="font-size:14.5px;font-weight:750;">No classes for this filter</div>
-                <div class="muted" style="font-size:12.5px;margin-top:4px;">Try another category or date above.</div>
-              </div>
-            `;
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="card" style="text-align:center;padding:28px 16px;">
+              <div style="font-weight:600;">No classes scheduled</div>
+              <div class="text-muted" style="font-size:13px;margin-top:4px;">Select another day or category.</div>
+            </div>`;
 
         return `
-          <div class="tab-view">
+          <div class="stack-md">
             <div>
-              <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Class Schedule</h1>
-              <div class="muted" style="font-size:12.5px;margin-top:2px;">Reserve spots up to 7 days ahead</div>
+              <h1 class="page-title">Classes</h1>
+              <div class="text-secondary" style="font-size:13px;margin-top:2px;">7-day club schedule</div>
             </div>
-            <div class="h-scroll">${dayPills}</div>
+            <div class="h-scroll">${dayTiles}</div>
             <div class="h-scroll">${catPills}</div>
-            <div style="display:flex;flex-direction:column;gap:12px;">${listHtml}</div>
+            ${listHtml}
           </div>
         `;
       }
@@ -1574,206 +1423,187 @@
       function renderPass() {
         const plan = PLANS[state.member.planId] || PLANS.pro;
         const frozen = state.member.frozen;
-        const qr = buildQrSvg(`${state.member.memberId}-${state.member.planId}`);
+        const qrSvg = generateQrSvg(`${state.member.memberId}-${state.member.planId}`);
 
         return `
-          <div class="tab-view">
-            <div style="text-align:center;">
-              <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Digital Pass</h1>
-              <div class="muted" style="font-size:12.5px;margin-top:2px;">Hold near turnstile scanner for instant entry</div>
+          <div class="stack-lg">
+            <div>
+              <h1 class="page-title">Digital Pass</h1>
+              <div class="text-secondary" style="font-size:13px;margin-top:2px;">Scan at turnstile for club entry</div>
             </div>
 
-            <!-- Refractive Liquid Glass Wallet Card -->
-            <div class="wallet-card ${frozen ? 'frozen' : ''}">
-              <div class="section-row" style="margin-bottom:18px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <div class="brand-icon" style="width:28px;height:28px;border-radius:9px;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                    </svg>
-                  </div>
-                  <span style="font-size:13.5px;font-weight:800;letter-spacing:0.05em;">APEXFIT PASS</span>
-                </div>
-                <span class="badge ${frozen ? 'badge-coral' : 'badge-emerald'}">${frozen ? 'Frozen' : 'Active'}</span>
+            <div class="card stack-md" style="align-items:center;text-align:center;padding:24px 16px;">
+              <div class="row-between" style="width:100%;">
+                <span class="section-label">ApexFit Member</span>
+                <span class="row-start" style="gap:6px;font-size:12px;font-weight:600;">
+                  <span class="dot ${frozen ? 'dot-frozen' : 'dot-active'}"></span>
+                  <span>${frozen ? 'Frozen' : 'Active'}</span>
+                </span>
               </div>
 
-              <!-- High-Contrast QR Container -->
-              <div style="display:flex;flex-direction:column;align-items:center;margin:14px 0;">
-                <div class="qr-frame" style="${frozen ? 'opacity:0.35;filter:grayscale(1);' : ''}">
-                  ${qr}
-                </div>
-                ${frozen ? '<div style="margin-top:10px;font-size:12px;font-weight:700;color:#FDA4AF;">Pass Disabled While Frozen</div>' : ''}
-                <div class="glass-pill" style="margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent-lime);">
-                  <span class="status-dot ${frozen ? 'frozen' : ''}"></span>
-                  <span id="pass-live-clock">--:--:--</span>
-                </div>
+              <div class="qr-wrapper" style="${frozen ? 'opacity:0.35;' : ''}">
+                ${qrSvg}
               </div>
 
-              <!-- Member Info Grid -->
-              <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div>
-                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Member</div>
-                  <div class="truncate" style="font-size:14px;font-weight:750;margin-top:2px;">${esc(state.member.name)}</div>
+              ${frozen ? `<div style="font-size:12px;font-weight:600;color:var(--status-frozen);">Pass disabled while membership is frozen</div>` : ''}
+
+              <div class="stack-sm" style="width:100%;padding-top:12px;border-top:var(--border-hairline);">
+                <div class="row-between">
+                  <span class="text-muted" style="font-size:12px;">Verification Time</span>
+                  <span id="pass-clock" class="mono" style="font-size:13px;font-weight:600;">--:--:--</span>
                 </div>
-                <div>
-                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Member ID</div>
-                  <div style="font-size:13.5px;font-weight:700;font-family:ui-monospace,monospace;margin-top:2px;">${esc(state.member.memberId)}</div>
+                <div class="row-between">
+                  <span class="text-muted" style="font-size:12px;">Member</span>
+                  <span style="font-size:13px;font-weight:600;">${esc(state.member.name)}</span>
                 </div>
-                <div>
-                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Tier</div>
-                  <div style="font-size:14px;font-weight:750;color:var(--accent-lime);margin-top:2px;">${esc(plan.name)} Plan</div>
+                <div class="row-between">
+                  <span class="text-muted" style="font-size:12px;">Member ID</span>
+                  <span class="mono" style="font-size:13px;font-weight:600;">${esc(state.member.memberId)}</span>
                 </div>
-                <div>
-                  <div class="subtle-text" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Valid Thru</div>
-                  <div style="font-size:14px;font-weight:750;margin-top:2px;">${esc(state.member.validUntil)}</div>
+                <div class="row-between">
+                  <span class="text-muted" style="font-size:12px;">Plan</span>
+                  <span style="font-size:13px;font-weight:600;">${esc(plan.name)}</span>
                 </div>
               </div>
             </div>
 
-            <!-- Simulate Gym Check-In CTA -->
-            <button data-action="simulate-checkin" type="button" class="${frozen ? 'btn-glass-secondary' : 'btn-glass-primary'}" style="width:100%;padding:15px;">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                <polyline points="22 4 12 14.01 9 11.01"/>
-              </svg>
-              <span>Simulate Gym Check-In</span>
+            <button data-action="simulate-checkin" type="button" class="btn ${frozen ? 'btn-secondary' : 'btn-primary'}" style="width:100%;">
+              Simulate Gym Check-In
             </button>
           </div>
         `;
       }
 
       function renderProfile() {
-        const plan = PLANS[state.member.planId] || PLANS.pro;
         const frozen = state.member.frozen;
 
-        const historyRows = ui.profileSubTab === 'checkins'
+        const planRows = Object.values(PLANS).map(p => {
+          const active = p.id === state.member.planId;
+          return `
+            <div class="list-item row-between">
+              <div style="min-width:0;">
+                <div class="row-start" style="gap:8px;">
+                  <span style="font-weight:600;">${esc(p.name)}</span>
+                  <span class="tabular text-secondary" style="font-size:13px;">$${p.price}/mo</span>
+                </div>
+                <div class="text-muted" style="font-size:12px;margin-top:2px;">${esc(p.summary)}</div>
+              </div>
+              <button data-action="select-plan" data-plan="${p.id}" type="button" ${active ? 'disabled' : ''} class="btn btn-sm ${active ? 'btn-secondary' : 'btn-primary'}">
+                ${active ? 'Current' : 'Select'}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        const historyContent = ui.profileSubTab === 'checkins'
           ? (state.checkInHistory.length
               ? state.checkInHistory.map(h => `
-                  <div class="glass-subtle" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div class="list-item row-between">
                     <div style="min-width:0;">
-                      <div class="truncate" style="font-size:13px;font-weight:700;">${esc(h.club)}</div>
-                      <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(h.timestamp)}</div>
+                      <div style="font-weight:600;font-size:13px;">${esc(h.club)}</div>
+                      <div class="text-muted tabular" style="font-size:12px;margin-top:2px;">${esc(h.timestamp)}</div>
                     </div>
-                    <span class="badge badge-emerald" style="flex-shrink:0;">${esc(h.method)}</span>
+                    <span class="text-secondary" style="font-size:12px;">${esc(h.method)}</span>
                   </div>
                 `).join('')
-              : `<div class="muted" style="text-align:center;font-size:12.5px;padding:14px;">No check-ins recorded yet.</div>`)
+              : `<div class="list-item text-muted" style="text-align:center;">No check-ins recorded.</div>`)
           : state.billingHistory.map(inv => `
-              <button data-action="view-invoice" data-id="${esc(inv.id)}" type="button" class="glass-subtle" style="width:100%;text-align:left;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <button data-action="view-invoice" data-id="${esc(inv.id)}" type="button" class="list-item row-between" style="width:100%;text-align:left;">
                 <div style="min-width:0;">
-                  <div class="truncate" style="font-size:13px;font-weight:700;">${esc(inv.planName)}</div>
-                  <div class="muted" style="font-size:11.5px;margin-top:2px;">${esc(inv.date)} • ${esc(inv.id)}</div>
+                  <div style="font-weight:600;font-size:13px;">${esc(inv.planName)}</div>
+                  <div class="text-muted mono" style="font-size:12px;margin-top:2px;">${esc(inv.date)} • ${esc(inv.id)}</div>
                 </div>
                 <div style="text-align:right;flex-shrink:0;">
-                  <div style="font-size:13.5px;font-weight:800;">$${inv.amount}.00</div>
-                  <div style="font-size:11px;font-weight:700;color:var(--accent-lime);">Receipt →</div>
+                  <div class="tabular" style="font-weight:700;font-size:13px;">$${inv.amount}.00</div>
+                  <div class="text-secondary" style="font-size:11px;">Receipt</div>
                 </div>
               </button>
             `).join('');
 
         return `
-          <div class="tab-view">
-            <!-- Profile Glass Card -->
-            <div class="glass-panel" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="display:flex;align-items:center;gap:13px;min-width:0;">
-                <div style="width:50px;height:50px;border-radius:18px;background:linear-gradient(135deg,rgba(196,255,77,0.28),rgba(56,189,248,0.26));border:1px solid rgba(255,255,255,0.34);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--accent-lime);flex-shrink:0;">
+          <div class="stack-lg">
+            <h1 class="page-title">Profile & Membership</h1>
+
+            <!-- Member Identity Card -->
+            <section class="card row-between">
+              <div class="row-start" style="min-width:0;">
+                <div class="icon-box" style="width:44px;height:44px;font-weight:700;font-size:14px;">
                   ${esc(getInitials(state.member.name))}
                 </div>
                 <div style="min-width:0;">
-                  <div class="truncate" style="font-size:16px;font-weight:800;">${esc(state.member.name)}</div>
-                  <div class="muted truncate" style="font-size:12px;">${esc(state.member.email)}</div>
-                  <div style="font-size:11.5px;color:var(--accent-cyan);margin-top:2px;" class="truncate">${esc(state.member.homeClub)}</div>
+                  <div style="font-weight:700;font-size:15px;" class="truncate">${esc(state.member.name)}</div>
+                  <div class="text-secondary truncate" style="font-size:12px;">${esc(state.member.email)}</div>
+                  <div class="text-muted mono" style="font-size:11px;margin-top:2px;">${esc(state.member.memberId)}</div>
                 </div>
               </div>
-              <button data-action="open-edit-profile" type="button" class="btn-glass-secondary" style="flex-shrink:0;">Edit</button>
-            </div>
+              <button data-action="open-edit-profile" type="button" class="btn btn-sm btn-secondary">Edit</button>
+            </section>
 
-            <!-- Membership Plan Card -->
-            <div class="glass-panel" style="padding:16px 18px;">
-              <div class="section-row" style="align-items:flex-start;">
-                <div>
-                  <div class="subtle-text" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Active Membership</div>
-                  <div style="font-size:20px;font-weight:800;margin-top:2px;">${esc(plan.name)} <span style="color:var(--accent-lime);">$${plan.price}<span class="muted" style="font-size:12px;font-weight:500;">/mo</span></span></div>
-                  <div class="muted" style="font-size:12px;margin-top:2px;">Next billing: ${esc(state.member.nextBilling)}</div>
-                </div>
-                <button data-action="open-plan-switcher" type="button" class="btn-glass-primary" style="padding:9px 14px;font-size:12px;border-radius:14px;">Switch Plan</button>
-              </div>
-              <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:7px;">
-                ${plan.perks.map(p => `
-                  <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(248,250,252,0.88);">
-                    <span style="color:var(--accent-lime);font-weight:800;">✓</span>
-                    <span>${esc(p)}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
+            <!-- Membership Plan Switcher -->
+            <section class="stack-sm">
+              <span class="section-label">Membership Plan</span>
+              <div class="card-flush">${planRows}</div>
+            </section>
 
-            <!-- Freeze Membership Switch -->
-            <div class="glass-panel" style="padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <!-- Freeze Membership Toggle -->
+            <section class="card row-between">
               <div>
-                <div style="font-size:14.5px;font-weight:750;">Freeze Membership</div>
-                <div class="muted" style="font-size:12px;margin-top:2px;">Pause billing & disable club check-ins</div>
+                <div style="font-weight:600;font-size:14px;">Freeze Membership</div>
+                <div class="text-secondary" style="font-size:12px;margin-top:2px;">Pause club access and class bookings</div>
               </div>
-              <button data-action="toggle-freeze" type="button" role="switch" aria-checked="${frozen}" class="glass-switch ${frozen ? 'on' : ''}">
-                <span class="glass-switch-knob"></span>
+              <button data-action="toggle-freeze" type="button" role="switch" aria-checked="${frozen}" aria-label="Freeze Membership" class="toggle-switch">
+                <span class="toggle-knob"></span>
               </button>
-            </div>
+            </section>
 
-            <!-- Check-In & Billing Segmented History -->
-            <div class="glass-panel" style="padding:16px;">
-              <div class="segmented-control" style="margin-bottom:12px;">
-                <button data-action="profile-subtab" data-subtab="checkins" type="button" class="seg-btn ${ui.profileSubTab === 'checkins' ? 'active' : ''}">
+            <!-- Check-In & Billing History -->
+            <section class="stack-sm">
+              <div class="segmented">
+                <button data-action="profile-subtab" data-subtab="checkins" type="button" class="seg-tab ${ui.profileSubTab === 'checkins' ? 'active' : ''}">
                   Check-Ins (${state.checkInHistory.length})
                 </button>
-                <button data-action="profile-subtab" data-subtab="billing" type="button" class="seg-btn ${ui.profileSubTab === 'billing' ? 'active' : ''}">
+                <button data-action="profile-subtab" data-subtab="billing" type="button" class="seg-tab ${ui.profileSubTab === 'billing' ? 'active' : ''}">
                   Billing (${state.billingHistory.length})
                 </button>
               </div>
-              <div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">
-                ${historyRows}
-              </div>
-            </div>
+              <div class="card-flush">${historyContent}</div>
+            </section>
 
             <!-- Reset Demo Data -->
-            <div style="text-align:center;padding:4px 0 8px;">
-              <button data-action="open-reset" type="button" class="muted" style="font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:4px;">
-                Reset Demo Data
-              </button>
+            <div style="text-align:center;">
+              <button data-action="open-reset" type="button" class="btn-link text-muted">Reset Demo Data</button>
             </div>
           </div>
         `;
       }
 
       // =======================================================================
-      // MODALS
+      // CUSTOM MODALS
       // =======================================================================
-      function showEditProfileModal() {
+      function openEditProfileModal() {
         openModal(`
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="section-row">
-              <h3 style="margin:0;font-size:17px;font-weight:800;">Edit Profile</h3>
-              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
+          <div class="stack-md">
+            <div class="row-between">
+              <h2 style="margin:0;font-size:16px;font-weight:700;">Edit Profile</h2>
+              <button data-action="close-modal" type="button" class="btn btn-sm btn-secondary">Close</button>
             </div>
-            <form id="edit-profile-form" style="display:flex;flex-direction:column;gap:12px;">
+            <form id="edit-profile-form" class="stack-md" novalidate>
               <div>
-                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Full Name</label>
-                <input name="name" type="text" required class="glass-input" value="${esc(state.member.name)}" />
+                <label class="field-label" for="input-name">Full Name</label>
+                <input id="input-name" name="name" type="text" required class="text-input" value="${esc(state.member.name)}" />
               </div>
               <div>
-                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Email Address</label>
-                <input name="email" type="email" required class="glass-input" value="${esc(state.member.email)}" />
+                <label class="field-label" for="input-email">Email</label>
+                <input id="input-email" name="email" type="email" required class="text-input" value="${esc(state.member.email)}" />
               </div>
               <div>
-                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Home Club</label>
-                <input name="homeClub" type="text" required class="glass-input" value="${esc(state.member.homeClub)}" />
+                <label class="field-label" for="input-goal">Weekly Visit Goal (1–7)</label>
+                <input id="input-goal" name="weeklyGoal" type="number" min="1" max="7" required class="text-input tabular" value="${state.stats.weeklyGoal}" />
               </div>
-              <div>
-                <label class="muted" style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Weekly Visit Goal (1–7)</label>
-                <input name="weeklyGoal" type="number" min="1" max="7" required class="glass-input" value="${state.stats.weeklyGoal}" />
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
-                <button data-action="close-modal" type="button" class="btn-glass-secondary">Cancel</button>
-                <button type="submit" class="btn-glass-primary" style="padding:11px;">Save</button>
+              <div id="form-error" style="font-size:12px;color:var(--status-error);display:none;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+                <button data-action="close-modal" type="button" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
               </div>
             </form>
           </div>
@@ -1784,103 +1614,85 @@
           form.addEventListener('submit', e => {
             e.preventDefault();
             const fd = new FormData(form);
-            state.member.name = String(fd.get('name') || '').trim() || state.member.name;
-            state.member.email = String(fd.get('email') || '').trim() || state.member.email;
-            state.member.homeClub = String(fd.get('homeClub') || '').trim() || state.member.homeClub;
-            const goal = parseInt(String(fd.get('weeklyGoal') || '4'), 10);
-            if (!Number.isNaN(goal) && goal >= 1 && goal <= 7) {
-              state.stats.weeklyGoal = goal;
+            const name = String(fd.get('name') || '').trim();
+            const email = String(fd.get('email') || '').trim();
+            const goal = parseInt(String(fd.get('weeklyGoal') || ''), 10);
+            const errEl = document.getElementById('form-error');
+
+            if (!name || !email || !email.includes('@') || Number.isNaN(goal) || goal < 1 || goal > 7) {
+              if (errEl) {
+                errEl.textContent = 'Please enter a valid name, email, and weekly goal (1–7).';
+                errEl.style.display = 'block';
+              }
+              return;
             }
+
+            state.member.name = name;
+            state.member.email = email;
+            state.stats.weeklyGoal = goal;
             saveState();
             closeModal();
             render();
-            showToast('Profile saved!', 'success');
+            showToast('Profile updated.', 'active');
           });
         }
       }
 
-      function showPlanSwitcherModal() {
-        const cards = Object.values(PLANS).map(p => {
-          const current = p.id === state.member.planId;
-          return `
-            <div class="glass-subtle" style="padding:14px;${current ? 'border-color:rgba(196,255,77,0.55);background:rgba(196,255,77,0.08);' : ''}">
-              <div class="section-row" style="margin-bottom:8px;">
-                <div>
-                  <div style="font-size:15px;font-weight:800;">${esc(p.name)}</div>
-                  <div class="muted" style="font-size:11.5px;">${esc(p.tagline)}</div>
-                </div>
-                <div style="font-size:17px;font-weight:800;color:var(--accent-lime);">$${p.price}<span class="muted" style="font-size:11px;">/mo</span></div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:rgba(241,245,249,0.82);margin-bottom:10px;">
-                ${p.perks.map(pk => `<div>• ${esc(pk)}</div>`).join('')}
-              </div>
-              <button data-action="select-plan" data-plan="${p.id}" type="button" ${current ? 'disabled' : ''} class="${current ? 'btn-glass-secondary' : 'btn-glass-primary'}" style="width:100%;padding:10px;font-size:12.5px;">
-                ${current ? 'Current Active Plan' : `Switch to ${p.name}`}
-              </button>
-            </div>
-          `;
-        }).join('');
-
-        openModal(`
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="section-row">
-              <h3 style="margin:0;font-size:17px;font-weight:800;">Choose Plan</h3>
-              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
-            </div>
-            ${cards}
-          </div>
-        `);
-      }
-
-      function showInvoiceModal(invId) {
+      function openInvoiceModal(invId) {
         const inv = state.billingHistory.find(i => i.id === invId);
         if (!inv) return;
 
         openModal(`
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="section-row">
-              <h3 style="margin:0;font-size:17px;font-weight:800;">Invoice Receipt</h3>
-              <button data-action="close-modal" type="button" class="glass-pill" style="padding:5px 10px;">✕</button>
+          <div class="stack-md">
+            <div class="row-between">
+              <h2 style="margin:0;font-size:16px;font-weight:700;">Invoice Receipt</h2>
+              <button data-action="close-modal" type="button" class="btn btn-sm btn-secondary">Close</button>
             </div>
-            <div class="glass-subtle" style="padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13px;">
-              <div class="section-row"><span class="muted">Invoice ID</span><span style="font-family:ui-monospace,monospace;font-weight:700;">${esc(inv.id)}</span></div>
-              <div class="section-row"><span class="muted">Date</span><span style="font-weight:650;">${esc(inv.date)}</span></div>
-              <div class="section-row"><span class="muted">Plan</span><span style="font-weight:650;">${esc(inv.planName)}</span></div>
-              <div class="section-row"><span class="muted">Method</span><span style="font-weight:650;">${esc(inv.method)}</span></div>
-              <div class="section-row"><span class="muted">Status</span><span style="color:var(--accent-emerald);font-weight:750;">${esc(inv.status)}</span></div>
-              <div class="section-row" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
-                <span style="font-weight:750;">Total Paid</span>
-                <span style="font-size:18px;font-weight:800;color:var(--accent-lime);">$${inv.amount}.00</span>
-              </div>
+            <div class="card-flush">
+              <div class="list-item row-between"><span class="text-muted">Invoice ID</span><span class="mono" style="font-weight:600;">${esc(inv.id)}</span></div>
+              <div class="list-item row-between"><span class="text-muted">Date</span><span class="tabular">${esc(inv.date)}</span></div>
+              <div class="list-item row-between"><span class="text-muted">Plan</span><span>${esc(inv.planName)}</span></div>
+              <div class="list-item row-between"><span class="text-muted">Payment Method</span><span>${esc(inv.method)}</span></div>
+              <div class="list-item row-between"><span class="text-muted">Status</span><span class="row-start" style="gap:6px;"><span class="dot dot-active"></span>${esc(inv.status)}</span></div>
+              <div class="list-item row-between"><span style="font-weight:700;">Total Paid</span><span class="tabular" style="font-size:16px;font-weight:700;">$${inv.amount}.00</span></div>
             </div>
-            <button data-action="close-modal" type="button" class="btn-glass-primary" style="width:100%;padding:12px;">Done</button>
+            <button data-action="close-modal" type="button" class="btn btn-primary" style="width:100%;">Done</button>
           </div>
         `);
       }
 
-      function showResetModal() {
+      function openResetModal() {
         openModal(`
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <h3 style="margin:0;font-size:17px;font-weight:800;">Reset Demo Data?</h3>
-            <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">This restores default classes, check-in history, profile details, and membership status.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <button data-action="close-modal" type="button" class="btn-glass-secondary">Cancel</button>
-              <button data-action="confirm-reset" type="button" class="btn-glass-danger" style="padding:11px;font-size:13px;">Reset All</button>
+          <div class="stack-md">
+            <h2 style="margin:0;font-size:16px;font-weight:700;">Reset Demo Data?</h2>
+            <p class="text-secondary" style="margin:0;font-size:13px;">
+              This will restore default classes, check-in history, profile details, and membership status.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button data-action="close-modal" type="button" class="btn btn-secondary">Cancel</button>
+              <button data-action="confirm-reset" type="button" class="btn btn-danger">Reset</button>
             </div>
           </div>
         `);
       }
 
       // =======================================================================
-      // RENDER & EVENTS
+      // CORE RENDER & EVENT WIRING
       // =======================================================================
-      function startClock() {
-        const tick = () => {
-          const el = document.getElementById('pass-live-clock');
-          if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      function startPassClock() {
+        const update = () => {
+          const el = document.getElementById('pass-clock');
+          if (el) {
+            el.textContent = new Date().toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false
+            });
+          }
         };
-        tick();
-        ui.clockTimer = setInterval(tick, 1000);
+        update();
+        ui.clockTimer = setInterval(update, 1000);
       }
 
       function render() {
@@ -1892,19 +1704,22 @@
         else if (ui.activeTab === 'classes') main.innerHTML = renderClasses();
         else if (ui.activeTab === 'pass') {
           main.innerHTML = renderPass();
-          startClock();
+          startPassClock();
         } else if (ui.activeTab === 'profile') main.innerHTML = renderProfile();
       }
 
       function bindEvents() {
-        document.querySelectorAll('.nav-item').forEach(btn => {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.addEventListener('click', () => {
             if (btn.dataset.tab) switchTab(btn.dataset.tab);
           });
         });
 
-        const headerBtn = document.getElementById('header-pass-btn');
-        if (headerBtn) headerBtn.addEventListener('click', () => switchTab('pass'));
+        const topStatusBtn = document.getElementById('top-status-btn');
+        if (topStatusBtn) topStatusBtn.addEventListener('click', () => switchTab('pass'));
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
         const backdrop = document.getElementById('modal-backdrop');
         if (backdrop) {
@@ -1913,7 +1728,11 @@
           });
         }
 
-        document.getElementById('app-shell').addEventListener('click', e => {
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('app').addEventListener('click', e => {
           const el = e.target.closest('[data-action]');
           if (!el) return;
           const action = el.dataset.action;
@@ -1926,19 +1745,18 @@
             case 'select-category': ui.selectedCategory = el.dataset.category; render(); break;
             case 'simulate-checkin': simulateCheckIn(); break;
             case 'toggle-freeze': toggleFreeze(); break;
+            case 'select-plan': selectPlan(el.dataset.plan); break;
             case 'profile-subtab': ui.profileSubTab = el.dataset.subtab; render(); break;
-            case 'open-edit-profile': showEditProfileModal(); break;
-            case 'open-plan-switcher': showPlanSwitcherModal(); break;
-            case 'select-plan': switchPlan(el.dataset.plan); break;
-            case 'view-invoice': showInvoiceModal(el.dataset.id); break;
-            case 'open-reset': showResetModal(); break;
+            case 'open-edit-profile': openEditProfileModal(); break;
+            case 'view-invoice': openInvoiceModal(el.dataset.id); break;
+            case 'open-reset': openResetModal(); break;
             case 'confirm-reset':
               try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
               state = createDefaultState();
               saveState();
               closeModal();
               switchTab('home');
-              showToast('Demo data restored.', 'info');
+              showToast('Demo data reset.');
               break;
             case 'close-modal': closeModal(); break;
           }
@@ -1946,6 +1764,7 @@
       }
 
       window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
         bindEvents();
         render();
       });
